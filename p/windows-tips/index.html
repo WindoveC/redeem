@@ -1,0 +1,1061 @@
+<!doctype html><html lang=zh-cn dir=ltr><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=description content='开启终端和命令行代理脚本 最终 1 2 3 4 5 6 @echo off echo 正在设置代理环境变量... setx http_proxy http://127.0.0.1:7897 setx https_proxy http://127.0.0.1:7897 setx all_proxy socks5://127.0.0.1:7897 pause 无效尝试 1 2 3 4 5 6 7 8 9 10 11 12 13 @echo off echo 当前环境变量： & set http_proxy & set https_proxy & set all_proxy & echo %http_proxy% & echo %https_proxy% & echo %all_proxy% & echo. echo 正在设置代理环境变量... setx http_proxy http://127.0.0.1:7897 setx https_proxy http://127.0.0.1:7897 setx all_proxy socks5://127.0.0.1:7897 set http_proxy= set https_proxy= set all_proxy= timeout /t 1 /nobreak >nul start "Proxy Check" /i cmd /c ^ "echo 检查代理环境变量： & set http_proxy & set https_proxy & set all_proxy & echo %http_proxy% & echo %https_proxy% & echo %all_proxy% & echo. & pause" pause 参数解释\n&：一行中连接多条命令\n^：一个命令换行\nstart [<"title">] <program>\n/i：不继承环境变量\n未知原因不生效\ncmd\n/c：执行后关闭cmd /k：执行后不关闭cmd '><title>Windows 使用经验</title><link rel=canonical href=https://windovec.github.io/redeem/p/windows-tips/><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link rel=preload as=style href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap"><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap"><link rel=stylesheet href=/redeem/scss/style.min.4a34e28093e69b027c0c9fd3e8b865dbdbd37d969e750dac02741bd72ce526bd.css><meta property='og:title' content="Windows 使用经验"><meta property='og:description' content='开启终端和命令行代理脚本 最终 1 2 3 4 5 6 @echo off echo 正在设置代理环境变量... setx http_proxy http://127.0.0.1:7897 setx https_proxy http://127.0.0.1:7897 setx all_proxy socks5://127.0.0.1:7897 pause 无效尝试 1 2 3 4 5 6 7 8 9 10 11 12 13 @echo off echo 当前环境变量： & set http_proxy & set https_proxy & set all_proxy & echo %http_proxy% & echo %https_proxy% & echo %all_proxy% & echo. echo 正在设置代理环境变量... setx http_proxy http://127.0.0.1:7897 setx https_proxy http://127.0.0.1:7897 setx all_proxy socks5://127.0.0.1:7897 set http_proxy= set https_proxy= set all_proxy= timeout /t 1 /nobreak >nul start "Proxy Check" /i cmd /c ^ "echo 检查代理环境变量： & set http_proxy & set https_proxy & set all_proxy & echo %http_proxy% & echo %https_proxy% & echo %all_proxy% & echo. & pause" pause 参数解释\n&：一行中连接多条命令\n^：一个命令换行\nstart [<"title">] <program>\n/i：不继承环境变量\n未知原因不生效\ncmd\n/c：执行后关闭cmd /k：执行后不关闭cmd '><meta property='og:url' content='https://windovec.github.io/redeem/p/windows-tips/'><meta property='og:site_name' content='WindoveC Blog'><meta property='og:type' content='article'><meta property='article:section' content='Post'><meta property='article:tag' content='Windows'><meta property='article:tag' content='PowerShell'><meta property='article:tag' content='CMD'><meta property='article:tag' content='系统优化'><meta property='article:published_time' content='2025-12-26T14:23:14+08:00'><meta property='article:modified_time' content='2026-12-15T23:51:28+08:00'><meta name=twitter:title content="Windows 使用经验"><meta name=twitter:description content='开启终端和命令行代理脚本 最终 1 2 3 4 5 6 @echo off echo 正在设置代理环境变量... setx http_proxy http://127.0.0.1:7897 setx https_proxy http://127.0.0.1:7897 setx all_proxy socks5://127.0.0.1:7897 pause 无效尝试 1 2 3 4 5 6 7 8 9 10 11 12 13 @echo off echo 当前环境变量： & set http_proxy & set https_proxy & set all_proxy & echo %http_proxy% & echo %https_proxy% & echo %all_proxy% & echo. echo 正在设置代理环境变量... setx http_proxy http://127.0.0.1:7897 setx https_proxy http://127.0.0.1:7897 setx all_proxy socks5://127.0.0.1:7897 set http_proxy= set https_proxy= set all_proxy= timeout /t 1 /nobreak >nul start "Proxy Check" /i cmd /c ^ "echo 检查代理环境变量： & set http_proxy & set https_proxy & set all_proxy & echo %http_proxy% & echo %https_proxy% & echo %all_proxy% & echo. & pause" pause 参数解释\n&：一行中连接多条命令\n^：一个命令换行\nstart [<"title">] <program>\n/i：不继承环境变量\n未知原因不生效\ncmd\n/c：执行后关闭cmd /k：执行后不关闭cmd '><link rel="shortcut icon" href=/redeem/img/favicon.ico><style>:root{--code-header-url:url("/redeem/img/code-header.svg")}</style></head><body class=article-page><script>(function(){const e="StackColorScheme";localStorage.getItem(e)||localStorage.setItem(e,"auto")})()</script><script>(function(){const t="StackColorScheme",e=localStorage.getItem(t),n=window.matchMedia("(prefers-color-scheme: dark)").matches===!0;e=="dark"||e==="auto"&&n?document.documentElement.dataset.scheme="dark":document.documentElement.dataset.scheme="light"})()</script><div class="container main-container flex on-phone--column extended"><aside id=left-sidebar class="sidebar left-sidebar sticky"><button class=sidebar-collapse-toggle type=button id=toggle-left-sidebar aria-label=收起侧栏 aria-expanded=true aria-controls=left-sidebar-content title=收起侧栏 data-label-collapse=收起侧栏 data-label-expand=展开侧栏>
+<span class=sidebar-collapse-toggle__label aria-hidden=true>导航</span>
+<span class=sidebar-collapse-toggle__icon aria-hidden=true></span>
+</button>
+<button class="hamburger hamburger--spin" type=button id=toggle-menu aria-label=切换菜单>
+<span class=hamburger-box><span class=hamburger-inner></span></span></button><div class=left-sidebar__content id=left-sidebar-content><header><figure class=site-avatar><a href=/redeem/><img src=/redeem/img/avatar.png width=512 height=512 class=site-logo loading=lazy alt=Avatar>
+</a><span class=emoji>😶‍🌫️</span></figure><div class=site-meta><h1 class=site-name><a href=/redeem/>WindoveC Blog</a></h1><h2 class=site-description>欢迎来到我的网站，此博客由 Hugo & Stack 搭建，主要分享学习与生活笔记</h2></div></header><ol class=menu-social><li><a href=https://github.com/WindoveC title=GitHub rel=me><svg class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6.0 00-1.3-3.2 4.2 4.2.0 00-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3.0 00-6.2.0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2.0 00-.1 3.2A4.6 4.6.0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a></li><li><a href=https://space.bilibili.com/8320103 title=哔哩哔哩 rel=me><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-brand-bilibili"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 10a4 4 0 014-4h10a4 4 0 014 4v6a4 4 0 01-4 4H7a4 4 0 01-4-4v-6z"/><path d="M8 3l2 3"/><path d="M16 3l-2 3"/><path d="M9 13v-2"/><path d="M15 11v2"/></svg></a></li><li><a href=http://www.coolapk.com/u/1454784 title=酷安 rel=me><svg width="800" height="800" viewBox="0 0 192 192" fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="9" d="M99.07 78.038s-5.118-3.89-14.431-9.826c-8.086-5.117-15.967-8.495-26.714-8.495C31.723 59.717 22 78.755 22 94.926c0 28.454 22.722 36.437 37.256 36.437 37.256.0 65.812-67.961 70.111-72.363L170 133.103l-44.215-33.571"/></svg></a></li></ol><ol class=menu id=main-menu><li><a href=/redeem/><svg class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><polyline points="5 12 3 12 12 3 21 12 19 12"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/><path d="M9 21v-6a2 2 0 012-2h2a2 2 0 012 2v6"/></svg>
+<span>首页</span></a></li><li><a href=/redeem/archives/><svg class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><rect x="3" y="4" width="18" height="4" rx="2"/><path d="M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+<span>归档</span></a></li><li><a href=/redeem/search/><svg class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="10" cy="10" r="7"/><line x1="21" y1="21" x2="15" y2="15"/></svg>
+<span>搜索</span></a></li><li><a href=/redeem/links/><svg class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M10 14a3.5 3.5.0 005 0l4-4a3.5 3.5.0 00-5-5l-.5.5"/><path d="M14 10a3.5 3.5.0 00-5 0l-4 4a3.5 3.5.0 005 5l.5-.5"/></svg>
+<span>友链</span></a></li><li class=menu-bottom-section><ol class=menu><li id=i18n-switch><svg class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 5h7"/><path d="M9 3v2c0 4.418-2.239 8-5 8"/><path d="M5 9c-.003 2.144 2.952 3.908 6.7 4"/><path d="M12 20l4-9 4 9"/><path d="M19.1 18h-6.2"/></svg>
+<select name=language title=language onchange="window.location.href=this.selectedOptions[0].value"><option value=/redeem/p/windows-tips/ selected>简体中文</option><option value=/redeem/en/>English</option></select></li><li id=dark-mode-toggle><svg class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="8" cy="12" r="2"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg>
+<svg class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="16" cy="12" r="2"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg>
+<span>暗色模式</span></li></ol></li></ol></div></aside><aside class="sidebar right-sidebar sticky"><section class="widget archives toc-widget toc-panel toc-panel--sidebar" data-toc-panel><div class=toc-panel__card><div class=toc-panel__header><span class=widget-icon><svg class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><line x1="5" y1="9" x2="19" y2="9"/><line x1="5" y1="15" x2="19" y2="15"/><line x1="11" y1="4" x2="7" y2="20"/><line x1="17" y1="4" x2="13" y2="20"/></svg>
+</span><span class="widget-title section-title" data-toc-title>目录</span>
+<button class=toc-number-toggle type=button data-toc-number-toggle aria-label=隐藏自动编号 aria-pressed=true title=隐藏自动编号 data-label-show=显示自动编号 data-label-hide=隐藏自动编号>编号</button>
+<button class=toc-panel__toggle type=button data-toc-toggle aria-expanded=true aria-controls=TableOfContents aria-label=收起目录 title=收起目录 data-label-collapse=收起目录 data-label-expand=展开目录>
+<span class=toc-panel__chevron aria-hidden=true></span></button></div><div class="widget--toc toc-panel__body" id=TableOfContents data-toc-body><nav class=toc-nav><ol class=toc-tree data-toc-root><li class=toc-node data-toc-node data-toc-id=开启终端和命令行代理脚本><a href=#%e5%bc%80%e5%90%af%e7%bb%88%e7%ab%af%e5%92%8c%e5%91%bd%e4%bb%a4%e8%a1%8c%e4%bb%a3%e7%90%86%e8%84%9a%e6%9c%ac>开启终端和命令行代理脚本</a></li><li class=toc-node data-toc-node data-toc-id=清除资源管理器图标缓存><a href=#%e6%b8%85%e9%99%a4%e8%b5%84%e6%ba%90%e7%ae%a1%e7%90%86%e5%99%a8%e5%9b%be%e6%a0%87%e7%bc%93%e5%ad%98>清除资源管理器图标缓存</a></li><li class="toc-node toc-node--branch" data-toc-node data-toc-id=5g-移动热点-所选网络波段不可用><a href=#5g-%e7%a7%bb%e5%8a%a8%e7%83%ad%e7%82%b9-%e6%89%80%e9%80%89%e7%bd%91%e7%bb%9c%e6%b3%a2%e6%ae%b5%e4%b8%8d%e5%8f%af%e7%94%a8>5G 移动热点 所选网络波段不可用</a><button class=toc-branch-toggle type=button data-toc-branch-toggle aria-expanded=true aria-controls=TableOfContents-children-5g-移动热点-所选网络波段不可用 aria-label=收起下级目录 title=收起下级目录 data-label-expand=展开下级目录 data-label-collapse=收起下级目录>
+<span class=toc-branch-chevron aria-hidden=true></span></button><ol class=toc-children id=TableOfContents-children-5g-移动热点-所选网络波段不可用 data-toc-children><li class=toc-node data-toc-node data-toc-id=1-intel-说明><a href=#1-intel-%e8%af%b4%e6%98%8e>1 Intel 说明</a></li><li class=toc-node data-toc-node data-toc-id=2-常用wifi信道与频段><a href=#2-%e5%b8%b8%e7%94%a8wifi%e4%bf%a1%e9%81%93%e4%b8%8e%e9%a2%91%e6%ae%b5>2 常用WiFi信道与频段</a></li><li class=toc-node data-toc-node data-toc-id=5g频段><a href=#5g%e9%a2%91%e6%ae%b5><strong>5g频段</strong></a></li></ol></li><li class=toc-node data-toc-node data-toc-id=剪切板数量><a href=#%e5%89%aa%e5%88%87%e6%9d%bf%e6%95%b0%e9%87%8f>剪切板数量</a></li><li class=toc-node data-toc-node data-toc-id=手动添加开机自启><a href=#%e6%89%8b%e5%8a%a8%e6%b7%bb%e5%8a%a0%e5%bc%80%e6%9c%ba%e8%87%aa%e5%90%af>手动添加开机自启</a></li><li class=toc-node data-toc-node data-toc-id=卸载顽固><a href=#%e5%8d%b8%e8%bd%bd%e9%a1%bd%e5%9b%ba>卸载顽固</a></li><li class=toc-node data-toc-node data-toc-id=右键><a href=#%e5%8f%b3%e9%94%ae>右键</a></li><li class="toc-node toc-node--branch" data-toc-node data-toc-id=电源计划><a href=#%e7%94%b5%e6%ba%90%e8%ae%a1%e5%88%92>电源计划</a><button class=toc-branch-toggle type=button data-toc-branch-toggle aria-expanded=true aria-controls=TableOfContents-children-电源计划 aria-label=收起下级目录 title=收起下级目录 data-label-expand=展开下级目录 data-label-collapse=收起下级目录>
+<span class=toc-branch-chevron aria-hidden=true></span></button><ol class=toc-children id=TableOfContents-children-电源计划 data-toc-children><li class=toc-node data-toc-node data-toc-id=guid><a href=#guid>GUID</a></li><li class="toc-node toc-node--branch" data-toc-node data-toc-id=powercfg><a href=#powercfg>powercfg</a><button class=toc-branch-toggle type=button data-toc-branch-toggle aria-expanded=false aria-controls=TableOfContents-children-powercfg aria-label=展开下级目录 title=展开下级目录 data-label-expand=展开下级目录 data-label-collapse=收起下级目录>
+<span class=toc-branch-chevron aria-hidden=true></span></button><ol class=toc-children id=TableOfContents-children-powercfg data-toc-children hidden><li class=toc-node data-toc-node data-toc-id=1-方案查询与激活><a href=#1-%e6%96%b9%e6%a1%88%e6%9f%a5%e8%af%a2%e4%b8%8e%e6%bf%80%e6%b4%bb>1. 方案查询与激活</a></li><li class=toc-node data-toc-node data-toc-id=2-方案编辑与管理><a href=#2-%e6%96%b9%e6%a1%88%e7%bc%96%e8%be%91%e4%b8%8e%e7%ae%a1%e7%90%86>2. 方案编辑与管理</a></li><li class=toc-node data-toc-node data-toc-id=3-设置微调-timeouts><a href=#3-%e8%ae%be%e7%bd%ae%e5%be%ae%e8%b0%83-timeouts>3. 设置微调 (Timeouts)</a></li><li class=toc-node data-toc-node data-toc-id=4-诊断与报告><a href=#4-%e8%af%8a%e6%96%ad%e4%b8%8e%e6%8a%a5%e5%91%8a>4. 诊断与报告</a></li><li class=toc-node data-toc-node data-toc-id=5-系统控制与休眠><a href=#5-%e7%b3%bb%e7%bb%9f%e6%8e%a7%e5%88%b6%e4%b8%8e%e4%bc%91%e7%9c%a0>5. 系统控制与休眠</a></li></ol></li></ol></li><li class="toc-node toc-node--branch" data-toc-node data-toc-id=文件占用统计><a href=#%e6%96%87%e4%bb%b6%e5%8d%a0%e7%94%a8%e7%bb%9f%e8%ae%a1>文件占用统计</a><button class=toc-branch-toggle type=button data-toc-branch-toggle aria-expanded=true aria-controls=TableOfContents-children-文件占用统计 aria-label=收起下级目录 title=收起下级目录 data-label-expand=展开下级目录 data-label-collapse=收起下级目录>
+<span class=toc-branch-chevron aria-hidden=true></span></button><ol class=toc-children id=TableOfContents-children-文件占用统计 data-toc-children><li class=toc-node data-toc-node data-toc-id=代码><a href=#%e4%bb%a3%e7%a0%81>代码</a></li><li class="toc-node toc-node--branch" data-toc-node data-toc-id=使用><a href=#%e4%bd%bf%e7%94%a8>使用</a><button class=toc-branch-toggle type=button data-toc-branch-toggle aria-expanded=false aria-controls=TableOfContents-children-使用 aria-label=展开下级目录 title=展开下级目录 data-label-expand=展开下级目录 data-label-collapse=收起下级目录>
+<span class=toc-branch-chevron aria-hidden=true></span></button><ol class=toc-children id=TableOfContents-children-使用 data-toc-children hidden><li class=toc-node data-toc-node data-toc-id=前置><a href=#%e5%89%8d%e7%bd%ae>前置</a></li><li class=toc-node data-toc-node data-toc-id=用法><a href=#%e7%94%a8%e6%b3%95>用法</a></li><li class=toc-node data-toc-node data-toc-id=场景><a href=#%e5%9c%ba%e6%99%af>场景</a></li></ol></li></ol></li><li class=toc-node data-toc-node data-toc-id=wt-conda-激活函数><a href=#wt-conda-%e6%bf%80%e6%b4%bb%e5%87%bd%e6%95%b0>WT conda 激活函数</a></li><li class="toc-node toc-node--branch" data-toc-node data-toc-id=powershell-executionpolicy执行策略系统性介绍><a href=#powershell-executionpolicy%e6%89%a7%e8%a1%8c%e7%ad%96%e7%95%a5%e7%b3%bb%e7%bb%9f%e6%80%a7%e4%bb%8b%e7%bb%8d>PowerShell ExecutionPolicy（执行策略）系统性介绍</a><button class=toc-branch-toggle type=button data-toc-branch-toggle aria-expanded=true aria-controls=TableOfContents-children-powershell-executionpolicy执行策略系统性介绍 aria-label=收起下级目录 title=收起下级目录 data-label-expand=展开下级目录 data-label-collapse=收起下级目录>
+<span class=toc-branch-chevron aria-hidden=true></span></button><ol class=toc-children id=TableOfContents-children-powershell-executionpolicy执行策略系统性介绍 data-toc-children><li class="toc-node toc-node--branch" data-toc-node data-toc-id=一概述><a href=#%e4%b8%80%e6%a6%82%e8%bf%b0>一、概述</a><button class=toc-branch-toggle type=button data-toc-branch-toggle aria-expanded=false aria-controls=TableOfContents-children-一概述 aria-label=展开下级目录 title=展开下级目录 data-label-expand=展开下级目录 data-label-collapse=收起下级目录>
+<span class=toc-branch-chevron aria-hidden=true></span></button><ol class=toc-children id=TableOfContents-children-一概述 data-toc-children hidden><li class=toc-node data-toc-node data-toc-id=关键定位><a href=#%e5%85%b3%e9%94%ae%e5%ae%9a%e4%bd%8d>关键定位</a></li><li class=toc-node data-toc-node data-toc-id=与组策略的关系><a href=#%e4%b8%8e%e7%bb%84%e7%ad%96%e7%95%a5%e7%9a%84%e5%85%b3%e7%b3%bb>与组策略的关系</a></li></ol></li><li class="toc-node toc-node--branch" data-toc-node data-toc-id=二执行策略的六大级别><a href=#%e4%ba%8c%e6%89%a7%e8%a1%8c%e7%ad%96%e7%95%a5%e7%9a%84%e5%85%ad%e5%a4%a7%e7%ba%a7%e5%88%ab>二、执行策略的六大级别</a><button class=toc-branch-toggle type=button data-toc-branch-toggle aria-expanded=false aria-controls=TableOfContents-children-二执行策略的六大级别 aria-label=展开下级目录 title=展开下级目录 data-label-expand=展开下级目录 data-label-collapse=收起下级目录>
+<span class=toc-branch-chevron aria-hidden=true></span></button><ol class=toc-children id=TableOfContents-children-二执行策略的六大级别 data-toc-children hidden><li class=toc-node data-toc-node data-toc-id=1-restricted受限><a href=#1-restricted%e5%8f%97%e9%99%90>1️⃣ Restricted（受限）</a></li><li class=toc-node data-toc-node data-toc-id=2-remotesigned远程签名><a href=#2-remotesigned%e8%bf%9c%e7%a8%8b%e7%ad%be%e5%90%8d>2️⃣ RemoteSigned（远程签名）</a></li><li class=toc-node data-toc-node data-toc-id=3-allsigned全部签名><a href=#3-allsigned%e5%85%a8%e9%83%a8%e7%ad%be%e5%90%8d>3️⃣ AllSigned（全部签名）</a></li><li class=toc-node data-toc-node data-toc-id=4-unrestricted不受限><a href=#4-unrestricted%e4%b8%8d%e5%8f%97%e9%99%90>4️⃣ Unrestricted（不受限）</a></li><li class=toc-node data-toc-node data-toc-id=5-bypass绕过><a href=#5-bypass%e7%bb%95%e8%bf%87>5️⃣ Bypass（绕过）</a></li><li class=toc-node data-toc-node data-toc-id=6-undefined未定义><a href=#6-undefined%e6%9c%aa%e5%ae%9a%e4%b9%89>6️⃣ Undefined（未定义）</a></li><li class=toc-node data-toc-node data-toc-id=策略级别安全强度对比><a href=#%e7%ad%96%e7%95%a5%e7%ba%a7%e5%88%ab%e5%ae%89%e5%85%a8%e5%bc%ba%e5%ba%a6%e5%af%b9%e6%af%94>策略级别安全强度对比</a></li></ol></li><li class="toc-node toc-node--branch" data-toc-node data-toc-id=三五大作用域与优先级><a href=#%e4%b8%89%e4%ba%94%e5%a4%a7%e4%bd%9c%e7%94%a8%e5%9f%9f%e4%b8%8e%e4%bc%98%e5%85%88%e7%ba%a7>三、五大作用域与优先级</a><button class=toc-branch-toggle type=button data-toc-branch-toggle aria-expanded=false aria-controls=TableOfContents-children-三五大作用域与优先级 aria-label=展开下级目录 title=展开下级目录 data-label-expand=展开下级目录 data-label-collapse=收起下级目录>
+<span class=toc-branch-chevron aria-hidden=true></span></button><ol class=toc-children id=TableOfContents-children-三五大作用域与优先级 data-toc-children hidden><li class=toc-node data-toc-node data-toc-id=各作用域详细说明><a href=#%e5%90%84%e4%bd%9c%e7%94%a8%e5%9f%9f%e8%af%a6%e7%bb%86%e8%af%b4%e6%98%8e>各作用域详细说明</a></li><li class=toc-node data-toc-node data-toc-id=优先级的实际意义><a href=#%e4%bc%98%e5%85%88%e7%ba%a7%e7%9a%84%e5%ae%9e%e9%99%85%e6%84%8f%e4%b9%89>优先级的实际意义</a></li></ol></li><li class="toc-node toc-node--branch" data-toc-node data-toc-id=四不同版本的默认策略><a href=#%e5%9b%9b%e4%b8%8d%e5%90%8c%e7%89%88%e6%9c%ac%e7%9a%84%e9%bb%98%e8%ae%a4%e7%ad%96%e7%95%a5>四、不同版本的默认策略</a><button class=toc-branch-toggle type=button data-toc-branch-toggle aria-expanded=false aria-controls=TableOfContents-children-四不同版本的默认策略 aria-label=展开下级目录 title=展开下级目录 data-label-expand=展开下级目录 data-label-collapse=收起下级目录>
+<span class=toc-branch-chevron aria-hidden=true></span></button><ol class=toc-children id=TableOfContents-children-四不同版本的默认策略 data-toc-children hidden><li class=toc-node data-toc-node data-toc-id=powershell-7-的执行策略查看><a href=#powershell-7-%e7%9a%84%e6%89%a7%e8%a1%8c%e7%ad%96%e7%95%a5%e6%9f%a5%e7%9c%8b>PowerShell 7 的执行策略查看</a></li></ol></li><li class="toc-node toc-node--branch" data-toc-node data-toc-id=五查看与设置操作><a href=#%e4%ba%94%e6%9f%a5%e7%9c%8b%e4%b8%8e%e8%ae%be%e7%bd%ae%e6%93%8d%e4%bd%9c>五、查看与设置操作</a><button class=toc-branch-toggle type=button data-toc-branch-toggle aria-expanded=false aria-controls=TableOfContents-children-五查看与设置操作 aria-label=展开下级目录 title=展开下级目录 data-label-expand=展开下级目录 data-label-collapse=收起下级目录>
+<span class=toc-branch-chevron aria-hidden=true></span></button><ol class=toc-children id=TableOfContents-children-五查看与设置操作 data-toc-children hidden><li class=toc-node data-toc-node data-toc-id=1-查看策略><a href=#1-%e6%9f%a5%e7%9c%8b%e7%ad%96%e7%95%a5>1. 查看策略</a></li><li class=toc-node data-toc-node data-toc-id=2-设置策略><a href=#2-%e8%ae%be%e7%bd%ae%e7%ad%96%e7%95%a5>2. 设置策略</a></li><li class=toc-node data-toc-node data-toc-id=3-移除策略恢复为-undefined><a href=#3-%e7%a7%bb%e9%99%a4%e7%ad%96%e7%95%a5%e6%81%a2%e5%a4%8d%e4%b8%ba-undefined>3. 移除策略（恢复为 Undefined）</a></li><li class=toc-node data-toc-node data-toc-id=4-单次运行脚本不受策略限制><a href=#4-%e5%8d%95%e6%ac%a1%e8%bf%90%e8%a1%8c%e8%84%9a%e6%9c%ac%e4%b8%8d%e5%8f%97%e7%ad%96%e7%95%a5%e9%99%90%e5%88%b6>4. 单次运行脚本不受策略限制</a></li><li class=toc-node data-toc-node data-toc-id=5参数取值枚举规范><a href=#5%e5%8f%82%e6%95%b0%e5%8f%96%e5%80%bc%e6%9e%9a%e4%b8%be%e8%a7%84%e8%8c%83>5.参数取值枚举规范</a></li></ol></li><li class="toc-node toc-node--branch" data-toc-node data-toc-id=六策略的实施机制><a href=#%e5%85%ad%e7%ad%96%e7%95%a5%e7%9a%84%e5%ae%9e%e6%96%bd%e6%9c%ba%e5%88%b6>六、策略的实施机制</a><button class=toc-branch-toggle type=button data-toc-branch-toggle aria-expanded=false aria-controls=TableOfContents-children-六策略的实施机制 aria-label=展开下级目录 title=展开下级目录 data-label-expand=展开下级目录 data-label-collapse=收起下级目录>
+<span class=toc-branch-chevron aria-hidden=true></span></button><ol class=toc-children id=TableOfContents-children-六策略的实施机制 data-toc-children hidden><li class=toc-node data-toc-node data-toc-id=1-zoneidentifier--如何识别网络下载的脚本><a href=#1-zoneidentifier--%e5%a6%82%e4%bd%95%e8%af%86%e5%88%ab%e7%bd%91%e7%bb%9c%e4%b8%8b%e8%bd%bd%e7%9a%84%e8%84%9a%e6%9c%ac>1. Zone.Identifier —— 如何识别“网络下载”的脚本</a></li><li class=toc-node data-toc-node data-toc-id=2-数字签名验证remotesigned--allsigned-下><a href=#2-%e6%95%b0%e5%ad%97%e7%ad%be%e5%90%8d%e9%aa%8c%e8%af%81remotesigned--allsigned-%e4%b8%8b>2. 数字签名验证（RemoteSigned / AllSigned 下）</a></li><li class=toc-node data-toc-node data-toc-id=七企业环境组策略管理><a href=#%e4%b8%83%e4%bc%81%e4%b8%9a%e7%8e%af%e5%a2%83%e7%bb%84%e7%ad%96%e7%95%a5%e7%ae%a1%e7%90%86>七、企业环境：组策略管理</a></li><li class=toc-node data-toc-node data-toc-id=八绕过执行策略的常见方式了解其局限性><a href=#%e5%85%ab%e7%bb%95%e8%bf%87%e6%89%a7%e8%a1%8c%e7%ad%96%e7%95%a5%e7%9a%84%e5%b8%b8%e8%a7%81%e6%96%b9%e5%bc%8f%e4%ba%86%e8%a7%a3%e5%85%b6%e5%b1%80%e9%99%90%e6%80%a7>八、绕过执行策略的常见方式（了解其局限性）</a></li></ol></li><li class="toc-node toc-node--branch" data-toc-node data-toc-id=九常见错误与排查><a href=#%e4%b9%9d%e5%b8%b8%e8%a7%81%e9%94%99%e8%af%af%e4%b8%8e%e6%8e%92%e6%9f%a5>九、常见错误与排查</a><button class=toc-branch-toggle type=button data-toc-branch-toggle aria-expanded=false aria-controls=TableOfContents-children-九常见错误与排查 aria-label=展开下级目录 title=展开下级目录 data-label-expand=展开下级目录 data-label-collapse=收起下级目录>
+<span class=toc-branch-chevron aria-hidden=true></span></button><ol class=toc-children id=TableOfContents-children-九常见错误与排查 data-toc-children hidden><li class=toc-node data-toc-node data-toc-id=错误-1禁止运行脚本><a href=#%e9%94%99%e8%af%af-1%e7%a6%81%e6%ad%a2%e8%bf%90%e8%a1%8c%e8%84%9a%e6%9c%ac>错误 1：禁止运行脚本</a></li><li class=toc-node data-toc-node data-toc-id=错误-2未对脚本进行数字签名><a href=#%e9%94%99%e8%af%af-2%e6%9c%aa%e5%af%b9%e8%84%9a%e6%9c%ac%e8%bf%9b%e8%a1%8c%e6%95%b0%e5%ad%97%e7%ad%be%e5%90%8d>错误 2：未对脚本进行数字签名</a></li><li class=toc-node data-toc-node data-toc-id=错误-3拒绝访问><a href=#%e9%94%99%e8%af%af-3%e6%8b%92%e7%bb%9d%e8%ae%bf%e9%97%ae>错误 3：拒绝访问</a></li><li class=toc-node data-toc-node data-toc-id=错误-4被组策略覆盖><a href=#%e9%94%99%e8%af%af-4%e8%a2%ab%e7%bb%84%e7%ad%96%e7%95%a5%e8%a6%86%e7%9b%96>错误 4：被组策略覆盖</a></li></ol></li><li class=toc-node data-toc-node data-toc-id=十最佳实践总结><a href=#%e5%8d%81%e6%9c%80%e4%bd%b3%e5%ae%9e%e8%b7%b5%e6%80%bb%e7%bb%93>十、最佳实践总结</a></li></ol></li></ol></nav></div></div></section></aside><main class="main full-width"><article class=main-article><header class=article-header><div class=article-details><header class=article-category><a href=/redeem/categories/%E7%B3%BB%E7%BB%9F%E4%B8%8E%E8%BF%90%E7%BB%B4/ style=background-color:#d5beef;color:#250f3d>系统与运维</a></header><div class=article-title-wrapper><h2 class=article-title><a href=/redeem/p/windows-tips/>Windows 使用经验</a></h2></div><footer class=article-meta><div class=inline-meta><svg class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11.795 21H5a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v4"/><circle cx="18" cy="18" r="4"/><path d="M15 3v4"/><path d="M7 3v4"/><path d="M3 11h16"/><path d="M18 16.496V18l1 1"/></svg>
+<time class=article-time--published datetime=2025-12-26T14:23:14+08:00>Friday, December 26, 2025</time>
+<svg class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+<time class=article-time--reading>阅读时长: 18 分钟</time></div></footer></div></header><aside class="article-toc toc-panel toc-panel--inline" data-toc-panel><div class=toc-panel__card><div class=toc-panel__header><span class=widget-icon><svg class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><line x1="5" y1="9" x2="19" y2="9"/><line x1="5" y1="15" x2="19" y2="15"/><line x1="11" y1="4" x2="7" y2="20"/><line x1="17" y1="4" x2="13" y2="20"/></svg>
+</span><span class="widget-title section-title" data-toc-title>目录</span>
+<button class=toc-number-toggle type=button data-toc-number-toggle aria-label=隐藏自动编号 aria-pressed=true title=隐藏自动编号 data-label-show=显示自动编号 data-label-hide=隐藏自动编号>编号</button>
+<button class=toc-panel__toggle type=button data-toc-toggle aria-expanded=true aria-controls=ArticleTableOfContents aria-label=收起目录 title=收起目录 data-label-collapse=收起目录 data-label-expand=展开目录>
+<span class=toc-panel__chevron aria-hidden=true></span></button></div><div class="widget--toc toc-panel__body" id=ArticleTableOfContents data-toc-body><nav class=toc-nav><ol class=toc-tree data-toc-root><li class=toc-node data-toc-node data-toc-id=开启终端和命令行代理脚本><a href=#%e5%bc%80%e5%90%af%e7%bb%88%e7%ab%af%e5%92%8c%e5%91%bd%e4%bb%a4%e8%a1%8c%e4%bb%a3%e7%90%86%e8%84%9a%e6%9c%ac>开启终端和命令行代理脚本</a></li><li class=toc-node data-toc-node data-toc-id=清除资源管理器图标缓存><a href=#%e6%b8%85%e9%99%a4%e8%b5%84%e6%ba%90%e7%ae%a1%e7%90%86%e5%99%a8%e5%9b%be%e6%a0%87%e7%bc%93%e5%ad%98>清除资源管理器图标缓存</a></li><li class="toc-node toc-node--branch" data-toc-node data-toc-id=5g-移动热点-所选网络波段不可用><a href=#5g-%e7%a7%bb%e5%8a%a8%e7%83%ad%e7%82%b9-%e6%89%80%e9%80%89%e7%bd%91%e7%bb%9c%e6%b3%a2%e6%ae%b5%e4%b8%8d%e5%8f%af%e7%94%a8>5G 移动热点 所选网络波段不可用</a><button class=toc-branch-toggle type=button data-toc-branch-toggle aria-expanded=true aria-controls=ArticleTableOfContents-children-5g-移动热点-所选网络波段不可用 aria-label=收起下级目录 title=收起下级目录 data-label-expand=展开下级目录 data-label-collapse=收起下级目录>
+<span class=toc-branch-chevron aria-hidden=true></span></button><ol class=toc-children id=ArticleTableOfContents-children-5g-移动热点-所选网络波段不可用 data-toc-children><li class=toc-node data-toc-node data-toc-id=1-intel-说明><a href=#1-intel-%e8%af%b4%e6%98%8e>1 Intel 说明</a></li><li class=toc-node data-toc-node data-toc-id=2-常用wifi信道与频段><a href=#2-%e5%b8%b8%e7%94%a8wifi%e4%bf%a1%e9%81%93%e4%b8%8e%e9%a2%91%e6%ae%b5>2 常用WiFi信道与频段</a></li><li class=toc-node data-toc-node data-toc-id=5g频段><a href=#5g%e9%a2%91%e6%ae%b5><strong>5g频段</strong></a></li></ol></li><li class=toc-node data-toc-node data-toc-id=剪切板数量><a href=#%e5%89%aa%e5%88%87%e6%9d%bf%e6%95%b0%e9%87%8f>剪切板数量</a></li><li class=toc-node data-toc-node data-toc-id=手动添加开机自启><a href=#%e6%89%8b%e5%8a%a8%e6%b7%bb%e5%8a%a0%e5%bc%80%e6%9c%ba%e8%87%aa%e5%90%af>手动添加开机自启</a></li><li class=toc-node data-toc-node data-toc-id=卸载顽固><a href=#%e5%8d%b8%e8%bd%bd%e9%a1%bd%e5%9b%ba>卸载顽固</a></li><li class=toc-node data-toc-node data-toc-id=右键><a href=#%e5%8f%b3%e9%94%ae>右键</a></li><li class="toc-node toc-node--branch" data-toc-node data-toc-id=电源计划><a href=#%e7%94%b5%e6%ba%90%e8%ae%a1%e5%88%92>电源计划</a><button class=toc-branch-toggle type=button data-toc-branch-toggle aria-expanded=true aria-controls=ArticleTableOfContents-children-电源计划 aria-label=收起下级目录 title=收起下级目录 data-label-expand=展开下级目录 data-label-collapse=收起下级目录>
+<span class=toc-branch-chevron aria-hidden=true></span></button><ol class=toc-children id=ArticleTableOfContents-children-电源计划 data-toc-children><li class=toc-node data-toc-node data-toc-id=guid><a href=#guid>GUID</a></li><li class="toc-node toc-node--branch" data-toc-node data-toc-id=powercfg><a href=#powercfg>powercfg</a><button class=toc-branch-toggle type=button data-toc-branch-toggle aria-expanded=false aria-controls=ArticleTableOfContents-children-powercfg aria-label=展开下级目录 title=展开下级目录 data-label-expand=展开下级目录 data-label-collapse=收起下级目录>
+<span class=toc-branch-chevron aria-hidden=true></span></button><ol class=toc-children id=ArticleTableOfContents-children-powercfg data-toc-children hidden><li class=toc-node data-toc-node data-toc-id=1-方案查询与激活><a href=#1-%e6%96%b9%e6%a1%88%e6%9f%a5%e8%af%a2%e4%b8%8e%e6%bf%80%e6%b4%bb>1. 方案查询与激活</a></li><li class=toc-node data-toc-node data-toc-id=2-方案编辑与管理><a href=#2-%e6%96%b9%e6%a1%88%e7%bc%96%e8%be%91%e4%b8%8e%e7%ae%a1%e7%90%86>2. 方案编辑与管理</a></li><li class=toc-node data-toc-node data-toc-id=3-设置微调-timeouts><a href=#3-%e8%ae%be%e7%bd%ae%e5%be%ae%e8%b0%83-timeouts>3. 设置微调 (Timeouts)</a></li><li class=toc-node data-toc-node data-toc-id=4-诊断与报告><a href=#4-%e8%af%8a%e6%96%ad%e4%b8%8e%e6%8a%a5%e5%91%8a>4. 诊断与报告</a></li><li class=toc-node data-toc-node data-toc-id=5-系统控制与休眠><a href=#5-%e7%b3%bb%e7%bb%9f%e6%8e%a7%e5%88%b6%e4%b8%8e%e4%bc%91%e7%9c%a0>5. 系统控制与休眠</a></li></ol></li></ol></li><li class="toc-node toc-node--branch" data-toc-node data-toc-id=文件占用统计><a href=#%e6%96%87%e4%bb%b6%e5%8d%a0%e7%94%a8%e7%bb%9f%e8%ae%a1>文件占用统计</a><button class=toc-branch-toggle type=button data-toc-branch-toggle aria-expanded=true aria-controls=ArticleTableOfContents-children-文件占用统计 aria-label=收起下级目录 title=收起下级目录 data-label-expand=展开下级目录 data-label-collapse=收起下级目录>
+<span class=toc-branch-chevron aria-hidden=true></span></button><ol class=toc-children id=ArticleTableOfContents-children-文件占用统计 data-toc-children><li class=toc-node data-toc-node data-toc-id=代码><a href=#%e4%bb%a3%e7%a0%81>代码</a></li><li class="toc-node toc-node--branch" data-toc-node data-toc-id=使用><a href=#%e4%bd%bf%e7%94%a8>使用</a><button class=toc-branch-toggle type=button data-toc-branch-toggle aria-expanded=false aria-controls=ArticleTableOfContents-children-使用 aria-label=展开下级目录 title=展开下级目录 data-label-expand=展开下级目录 data-label-collapse=收起下级目录>
+<span class=toc-branch-chevron aria-hidden=true></span></button><ol class=toc-children id=ArticleTableOfContents-children-使用 data-toc-children hidden><li class=toc-node data-toc-node data-toc-id=前置><a href=#%e5%89%8d%e7%bd%ae>前置</a></li><li class=toc-node data-toc-node data-toc-id=用法><a href=#%e7%94%a8%e6%b3%95>用法</a></li><li class=toc-node data-toc-node data-toc-id=场景><a href=#%e5%9c%ba%e6%99%af>场景</a></li></ol></li></ol></li><li class=toc-node data-toc-node data-toc-id=wt-conda-激活函数><a href=#wt-conda-%e6%bf%80%e6%b4%bb%e5%87%bd%e6%95%b0>WT conda 激活函数</a></li><li class="toc-node toc-node--branch" data-toc-node data-toc-id=powershell-executionpolicy执行策略系统性介绍><a href=#powershell-executionpolicy%e6%89%a7%e8%a1%8c%e7%ad%96%e7%95%a5%e7%b3%bb%e7%bb%9f%e6%80%a7%e4%bb%8b%e7%bb%8d>PowerShell ExecutionPolicy（执行策略）系统性介绍</a><button class=toc-branch-toggle type=button data-toc-branch-toggle aria-expanded=true aria-controls=ArticleTableOfContents-children-powershell-executionpolicy执行策略系统性介绍 aria-label=收起下级目录 title=收起下级目录 data-label-expand=展开下级目录 data-label-collapse=收起下级目录>
+<span class=toc-branch-chevron aria-hidden=true></span></button><ol class=toc-children id=ArticleTableOfContents-children-powershell-executionpolicy执行策略系统性介绍 data-toc-children><li class="toc-node toc-node--branch" data-toc-node data-toc-id=一概述><a href=#%e4%b8%80%e6%a6%82%e8%bf%b0>一、概述</a><button class=toc-branch-toggle type=button data-toc-branch-toggle aria-expanded=false aria-controls=ArticleTableOfContents-children-一概述 aria-label=展开下级目录 title=展开下级目录 data-label-expand=展开下级目录 data-label-collapse=收起下级目录>
+<span class=toc-branch-chevron aria-hidden=true></span></button><ol class=toc-children id=ArticleTableOfContents-children-一概述 data-toc-children hidden><li class=toc-node data-toc-node data-toc-id=关键定位><a href=#%e5%85%b3%e9%94%ae%e5%ae%9a%e4%bd%8d>关键定位</a></li><li class=toc-node data-toc-node data-toc-id=与组策略的关系><a href=#%e4%b8%8e%e7%bb%84%e7%ad%96%e7%95%a5%e7%9a%84%e5%85%b3%e7%b3%bb>与组策略的关系</a></li></ol></li><li class="toc-node toc-node--branch" data-toc-node data-toc-id=二执行策略的六大级别><a href=#%e4%ba%8c%e6%89%a7%e8%a1%8c%e7%ad%96%e7%95%a5%e7%9a%84%e5%85%ad%e5%a4%a7%e7%ba%a7%e5%88%ab>二、执行策略的六大级别</a><button class=toc-branch-toggle type=button data-toc-branch-toggle aria-expanded=false aria-controls=ArticleTableOfContents-children-二执行策略的六大级别 aria-label=展开下级目录 title=展开下级目录 data-label-expand=展开下级目录 data-label-collapse=收起下级目录>
+<span class=toc-branch-chevron aria-hidden=true></span></button><ol class=toc-children id=ArticleTableOfContents-children-二执行策略的六大级别 data-toc-children hidden><li class=toc-node data-toc-node data-toc-id=1-restricted受限><a href=#1-restricted%e5%8f%97%e9%99%90>1️⃣ Restricted（受限）</a></li><li class=toc-node data-toc-node data-toc-id=2-remotesigned远程签名><a href=#2-remotesigned%e8%bf%9c%e7%a8%8b%e7%ad%be%e5%90%8d>2️⃣ RemoteSigned（远程签名）</a></li><li class=toc-node data-toc-node data-toc-id=3-allsigned全部签名><a href=#3-allsigned%e5%85%a8%e9%83%a8%e7%ad%be%e5%90%8d>3️⃣ AllSigned（全部签名）</a></li><li class=toc-node data-toc-node data-toc-id=4-unrestricted不受限><a href=#4-unrestricted%e4%b8%8d%e5%8f%97%e9%99%90>4️⃣ Unrestricted（不受限）</a></li><li class=toc-node data-toc-node data-toc-id=5-bypass绕过><a href=#5-bypass%e7%bb%95%e8%bf%87>5️⃣ Bypass（绕过）</a></li><li class=toc-node data-toc-node data-toc-id=6-undefined未定义><a href=#6-undefined%e6%9c%aa%e5%ae%9a%e4%b9%89>6️⃣ Undefined（未定义）</a></li><li class=toc-node data-toc-node data-toc-id=策略级别安全强度对比><a href=#%e7%ad%96%e7%95%a5%e7%ba%a7%e5%88%ab%e5%ae%89%e5%85%a8%e5%bc%ba%e5%ba%a6%e5%af%b9%e6%af%94>策略级别安全强度对比</a></li></ol></li><li class="toc-node toc-node--branch" data-toc-node data-toc-id=三五大作用域与优先级><a href=#%e4%b8%89%e4%ba%94%e5%a4%a7%e4%bd%9c%e7%94%a8%e5%9f%9f%e4%b8%8e%e4%bc%98%e5%85%88%e7%ba%a7>三、五大作用域与优先级</a><button class=toc-branch-toggle type=button data-toc-branch-toggle aria-expanded=false aria-controls=ArticleTableOfContents-children-三五大作用域与优先级 aria-label=展开下级目录 title=展开下级目录 data-label-expand=展开下级目录 data-label-collapse=收起下级目录>
+<span class=toc-branch-chevron aria-hidden=true></span></button><ol class=toc-children id=ArticleTableOfContents-children-三五大作用域与优先级 data-toc-children hidden><li class=toc-node data-toc-node data-toc-id=各作用域详细说明><a href=#%e5%90%84%e4%bd%9c%e7%94%a8%e5%9f%9f%e8%af%a6%e7%bb%86%e8%af%b4%e6%98%8e>各作用域详细说明</a></li><li class=toc-node data-toc-node data-toc-id=优先级的实际意义><a href=#%e4%bc%98%e5%85%88%e7%ba%a7%e7%9a%84%e5%ae%9e%e9%99%85%e6%84%8f%e4%b9%89>优先级的实际意义</a></li></ol></li><li class="toc-node toc-node--branch" data-toc-node data-toc-id=四不同版本的默认策略><a href=#%e5%9b%9b%e4%b8%8d%e5%90%8c%e7%89%88%e6%9c%ac%e7%9a%84%e9%bb%98%e8%ae%a4%e7%ad%96%e7%95%a5>四、不同版本的默认策略</a><button class=toc-branch-toggle type=button data-toc-branch-toggle aria-expanded=false aria-controls=ArticleTableOfContents-children-四不同版本的默认策略 aria-label=展开下级目录 title=展开下级目录 data-label-expand=展开下级目录 data-label-collapse=收起下级目录>
+<span class=toc-branch-chevron aria-hidden=true></span></button><ol class=toc-children id=ArticleTableOfContents-children-四不同版本的默认策略 data-toc-children hidden><li class=toc-node data-toc-node data-toc-id=powershell-7-的执行策略查看><a href=#powershell-7-%e7%9a%84%e6%89%a7%e8%a1%8c%e7%ad%96%e7%95%a5%e6%9f%a5%e7%9c%8b>PowerShell 7 的执行策略查看</a></li></ol></li><li class="toc-node toc-node--branch" data-toc-node data-toc-id=五查看与设置操作><a href=#%e4%ba%94%e6%9f%a5%e7%9c%8b%e4%b8%8e%e8%ae%be%e7%bd%ae%e6%93%8d%e4%bd%9c>五、查看与设置操作</a><button class=toc-branch-toggle type=button data-toc-branch-toggle aria-expanded=false aria-controls=ArticleTableOfContents-children-五查看与设置操作 aria-label=展开下级目录 title=展开下级目录 data-label-expand=展开下级目录 data-label-collapse=收起下级目录>
+<span class=toc-branch-chevron aria-hidden=true></span></button><ol class=toc-children id=ArticleTableOfContents-children-五查看与设置操作 data-toc-children hidden><li class=toc-node data-toc-node data-toc-id=1-查看策略><a href=#1-%e6%9f%a5%e7%9c%8b%e7%ad%96%e7%95%a5>1. 查看策略</a></li><li class=toc-node data-toc-node data-toc-id=2-设置策略><a href=#2-%e8%ae%be%e7%bd%ae%e7%ad%96%e7%95%a5>2. 设置策略</a></li><li class=toc-node data-toc-node data-toc-id=3-移除策略恢复为-undefined><a href=#3-%e7%a7%bb%e9%99%a4%e7%ad%96%e7%95%a5%e6%81%a2%e5%a4%8d%e4%b8%ba-undefined>3. 移除策略（恢复为 Undefined）</a></li><li class=toc-node data-toc-node data-toc-id=4-单次运行脚本不受策略限制><a href=#4-%e5%8d%95%e6%ac%a1%e8%bf%90%e8%a1%8c%e8%84%9a%e6%9c%ac%e4%b8%8d%e5%8f%97%e7%ad%96%e7%95%a5%e9%99%90%e5%88%b6>4. 单次运行脚本不受策略限制</a></li><li class=toc-node data-toc-node data-toc-id=5参数取值枚举规范><a href=#5%e5%8f%82%e6%95%b0%e5%8f%96%e5%80%bc%e6%9e%9a%e4%b8%be%e8%a7%84%e8%8c%83>5.参数取值枚举规范</a></li></ol></li><li class="toc-node toc-node--branch" data-toc-node data-toc-id=六策略的实施机制><a href=#%e5%85%ad%e7%ad%96%e7%95%a5%e7%9a%84%e5%ae%9e%e6%96%bd%e6%9c%ba%e5%88%b6>六、策略的实施机制</a><button class=toc-branch-toggle type=button data-toc-branch-toggle aria-expanded=false aria-controls=ArticleTableOfContents-children-六策略的实施机制 aria-label=展开下级目录 title=展开下级目录 data-label-expand=展开下级目录 data-label-collapse=收起下级目录>
+<span class=toc-branch-chevron aria-hidden=true></span></button><ol class=toc-children id=ArticleTableOfContents-children-六策略的实施机制 data-toc-children hidden><li class=toc-node data-toc-node data-toc-id=1-zoneidentifier--如何识别网络下载的脚本><a href=#1-zoneidentifier--%e5%a6%82%e4%bd%95%e8%af%86%e5%88%ab%e7%bd%91%e7%bb%9c%e4%b8%8b%e8%bd%bd%e7%9a%84%e8%84%9a%e6%9c%ac>1. Zone.Identifier —— 如何识别“网络下载”的脚本</a></li><li class=toc-node data-toc-node data-toc-id=2-数字签名验证remotesigned--allsigned-下><a href=#2-%e6%95%b0%e5%ad%97%e7%ad%be%e5%90%8d%e9%aa%8c%e8%af%81remotesigned--allsigned-%e4%b8%8b>2. 数字签名验证（RemoteSigned / AllSigned 下）</a></li><li class=toc-node data-toc-node data-toc-id=七企业环境组策略管理><a href=#%e4%b8%83%e4%bc%81%e4%b8%9a%e7%8e%af%e5%a2%83%e7%bb%84%e7%ad%96%e7%95%a5%e7%ae%a1%e7%90%86>七、企业环境：组策略管理</a></li><li class=toc-node data-toc-node data-toc-id=八绕过执行策略的常见方式了解其局限性><a href=#%e5%85%ab%e7%bb%95%e8%bf%87%e6%89%a7%e8%a1%8c%e7%ad%96%e7%95%a5%e7%9a%84%e5%b8%b8%e8%a7%81%e6%96%b9%e5%bc%8f%e4%ba%86%e8%a7%a3%e5%85%b6%e5%b1%80%e9%99%90%e6%80%a7>八、绕过执行策略的常见方式（了解其局限性）</a></li></ol></li><li class="toc-node toc-node--branch" data-toc-node data-toc-id=九常见错误与排查><a href=#%e4%b9%9d%e5%b8%b8%e8%a7%81%e9%94%99%e8%af%af%e4%b8%8e%e6%8e%92%e6%9f%a5>九、常见错误与排查</a><button class=toc-branch-toggle type=button data-toc-branch-toggle aria-expanded=false aria-controls=ArticleTableOfContents-children-九常见错误与排查 aria-label=展开下级目录 title=展开下级目录 data-label-expand=展开下级目录 data-label-collapse=收起下级目录>
+<span class=toc-branch-chevron aria-hidden=true></span></button><ol class=toc-children id=ArticleTableOfContents-children-九常见错误与排查 data-toc-children hidden><li class=toc-node data-toc-node data-toc-id=错误-1禁止运行脚本><a href=#%e9%94%99%e8%af%af-1%e7%a6%81%e6%ad%a2%e8%bf%90%e8%a1%8c%e8%84%9a%e6%9c%ac>错误 1：禁止运行脚本</a></li><li class=toc-node data-toc-node data-toc-id=错误-2未对脚本进行数字签名><a href=#%e9%94%99%e8%af%af-2%e6%9c%aa%e5%af%b9%e8%84%9a%e6%9c%ac%e8%bf%9b%e8%a1%8c%e6%95%b0%e5%ad%97%e7%ad%be%e5%90%8d>错误 2：未对脚本进行数字签名</a></li><li class=toc-node data-toc-node data-toc-id=错误-3拒绝访问><a href=#%e9%94%99%e8%af%af-3%e6%8b%92%e7%bb%9d%e8%ae%bf%e9%97%ae>错误 3：拒绝访问</a></li><li class=toc-node data-toc-node data-toc-id=错误-4被组策略覆盖><a href=#%e9%94%99%e8%af%af-4%e8%a2%ab%e7%bb%84%e7%ad%96%e7%95%a5%e8%a6%86%e7%9b%96>错误 4：被组策略覆盖</a></li></ol></li><li class=toc-node data-toc-node data-toc-id=十最佳实践总结><a href=#%e5%8d%81%e6%9c%80%e4%bd%b3%e5%ae%9e%e8%b7%b5%e6%80%bb%e7%bb%93>十、最佳实践总结</a></li></ol></li></ol></nav></div></div></aside><section class=article-content><h2 id=开启终端和命令行代理脚本><a href=#%e5%bc%80%e5%90%af%e7%bb%88%e7%ab%af%e5%92%8c%e5%91%bd%e4%bb%a4%e8%a1%8c%e4%bb%a3%e7%90%86%e8%84%9a%e6%9c%ac class=header-anchor></a>开启终端和命令行代理脚本</h2><ul><li>最终</li></ul><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span><span class=lnt>6
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-cmd data-lang=cmd><span class=line><span class=cl><span class=p>@</span><span class=k>echo</span> off
+</span></span><span class=line><span class=cl><span class=k>echo</span> 正在设置代理环境变量...
+</span></span><span class=line><span class=cl>setx http_proxy http://127.0.0.1:7897
+</span></span><span class=line><span class=cl>setx https_proxy http://127.0.0.1:7897
+</span></span><span class=line><span class=cl>setx all_proxy socks5://127.0.0.1:7897
+</span></span><span class=line><span class=cl><span class=k>pause</span>
+</span></span></code></pre></td></tr></table></div></div><ul><li>无效尝试</li></ul><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-cmd data-lang=cmd><span class=line><span class=cl><span class=p>@</span><span class=k>echo</span> off
+</span></span><span class=line><span class=cl><span class=k>echo</span> 当前环境变量： <span class=p>&amp;</span> <span class=k>set</span> <span class=nv>http_proxy </span><span class=p>&amp;</span> <span class=k>set</span> <span class=nv>https_proxy </span><span class=p>&amp;</span> <span class=k>set</span> <span class=nv>all_proxy </span><span class=p>&amp;</span> <span class=k>echo</span> <span class=nv>%http_proxy%</span> <span class=p>&amp;</span> <span class=k>echo</span> <span class=nv>%https_proxy%</span> <span class=p>&amp;</span> <span class=k>echo</span> <span class=nv>%all_proxy%</span> <span class=p>&amp;</span> <span class=k>echo</span>. 
+</span></span><span class=line><span class=cl><span class=k>echo</span> 正在设置代理环境变量...
+</span></span><span class=line><span class=cl>setx http_proxy http://127.0.0.1:7897
+</span></span><span class=line><span class=cl>setx https_proxy http://127.0.0.1:7897
+</span></span><span class=line><span class=cl>setx all_proxy socks5://127.0.0.1:7897
+</span></span><span class=line><span class=cl><span class=k>set</span> <span class=nv>http_proxy</span><span class=p>=</span>
+</span></span><span class=line><span class=cl><span class=k>set</span> <span class=nv>https_proxy</span><span class=p>=</span>
+</span></span><span class=line><span class=cl><span class=k>set</span> <span class=nv>all_proxy</span><span class=p>=</span>
+</span></span><span class=line><span class=cl>timeout /t 1 /nobreak <span class=p>&gt;</span>nul
+</span></span><span class=line><span class=cl><span class=k>start</span> <span class=s2>&#34;Proxy Check&#34;</span> /i cmd /c <span class=se>^
+</span></span></span><span class=line><span class=cl><span class=se> </span>   <span class=s2>&#34;echo 检查代理环境变量： &amp; set http_proxy &amp; set https_proxy &amp; set all_proxy &amp; echo </span><span class=nv>%http_proxy%</span><span class=s2> &amp; echo </span><span class=nv>%https_proxy%</span><span class=s2> &amp; echo </span><span class=nv>%all_proxy%</span><span class=s2> &amp; echo. &amp; pause&#34;</span>
+</span></span><span class=line><span class=cl><span class=k>pause</span>
+</span></span></code></pre></td></tr></table></div></div><ul><li><p>参数解释</p><ul><li><p><code>&</code>：一行中连接多条命令</p></li><li><p><code>^</code>：一个命令换行</p></li><li><p><code>start [&lt;"title">] &lt;program></code></p><ul><li><p>/<code>i</code>：不继承环境变量</p><p>未知原因不生效</p></li></ul></li><li><p><code>cmd</code></p><ul><li><code>/c</code>：执行后关闭cmd</li><li><code>/k</code>：执行后不关闭cmd</li></ul></li></ul></li></ul><h2 id=清除资源管理器图标缓存><a href=#%e6%b8%85%e9%99%a4%e8%b5%84%e6%ba%90%e7%ae%a1%e7%90%86%e5%99%a8%e5%9b%be%e6%a0%87%e7%bc%93%e5%ad%98 class=header-anchor></a>清除资源管理器图标缓存</h2><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-cmd data-lang=cmd><span class=line><span class=cl>taskkill /f /im explorer.exe
+</span></span><span class=line><span class=cl><span class=k>DEL</span> /F /S /Q /A <span class=nv>%LocalAppData%</span>\IconCache.db
+</span></span><span class=line><span class=cl><span class=k>DEL</span> /F /S /Q /A <span class=nv>%LocalAppData%</span>\Microsoft\Windows\Explorer\iconcache_*.db
+</span></span><span class=line><span class=cl><span class=k>del</span> /f <span class=s2>&#34;</span><span class=nv>%userprofile%</span><span class=s2>\AppData\Local\Microsoft\Windows\Explorer\thumbcache_32.db&#34;</span>
+</span></span><span class=line><span class=cl><span class=k>del</span> /f <span class=s2>&#34;</span><span class=nv>%userprofile%</span><span class=s2>\AppData\Local\Microsoft\Windows\Explorer\thumbcache_96.db&#34;</span>
+</span></span><span class=line><span class=cl><span class=k>del</span> /f <span class=s2>&#34;</span><span class=nv>%userprofile%</span><span class=s2>\AppData\Local\Microsoft\Windows\Explorer\thumbcache_102.db&#34;</span>
+</span></span><span class=line><span class=cl><span class=k>del</span> /f <span class=s2>&#34;</span><span class=nv>%userprofile%</span><span class=s2>\AppData\Local\Microsoft\Windows\Explorer\thumbcache_256.db&#34;</span>
+</span></span><span class=line><span class=cl><span class=k>del</span> /f <span class=s2>&#34;</span><span class=nv>%userprofile%</span><span class=s2>\AppData\Local\Microsoft\Windows\Explorer\thumbcache_1024.db&#34;</span>
+</span></span><span class=line><span class=cl><span class=k>del</span> /f <span class=s2>&#34;</span><span class=nv>%userprofile%</span><span class=s2>\AppData\Local\Microsoft\Windows\Explorer\thumbcache_idx.db&#34;</span>
+</span></span><span class=line><span class=cl><span class=k>del</span> /f <span class=s2>&#34;</span><span class=nv>%userprofile%</span><span class=s2>\AppData\Local\Microsoft\Windows\Explorer\thumbcache_sr.db&#34;</span>
+</span></span><span class=line><span class=cl><span class=k>start</span> explorer.exe
+</span></span></code></pre></td></tr></table></div></div><h2 id=5g-移动热点-所选网络波段不可用><a href=#5g-%e7%a7%bb%e5%8a%a8%e7%83%ad%e7%82%b9-%e6%89%80%e9%80%89%e7%bd%91%e7%bb%9c%e6%b3%a2%e6%ae%b5%e4%b8%8d%e5%8f%af%e7%94%a8 class=header-anchor></a>5G 移动热点 所选网络波段不可用</h2><p><strong>中国开放只有149、153、157、161、165这5个信道</strong></p><h3 id=1-intel-说明><a href=#1-intel-%e8%af%b4%e6%98%8e class=header-anchor></a>1 Intel 说明</h3><blockquote><p><a class=link href=https://www.intel.cn/content/www/cn/zh/support/articles/000029083/wireless.html#primary-content target=_blank rel=noopener>无法在 5 GHz 频段上使用 Windows® 10 移动热点功能</a></p></blockquote><p><strong>如何在 Windows® 10 上启用移动热点功能。</strong></p><p>启用 <a class=link href=https://support.microsoft.com/en-us/windows/use-your-pc-as-a-mobile-hotspot-c89b0fad-72d5-41e8-f7ea-406ad9036b85 target=_blank rel=noopener>Microsoft Windows® 10 移动热点</a> 功能的步骤。</p><div class=table-wrapper><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td><strong>您看到了什么？</strong></td><td>Windows® 10 移动热点允许您配置热点运行所在的网络频段。在某些情况下，您可能会出现错误，或者看不到 5 GHz 频段的选项。</td></tr><tr><td><strong>注意</strong></td><td>网络频段选项不受支持，且不会与前代英特尔®无线适配器一起出现。特别是英特尔®无线 7265 家族（ <a class=link href=https://www.intel.cn/content/www/cn/zh/support/articles/000026395/network-and-i-o/wireless-networking.html target=_blank rel=noopener>修订版本 C</a> ）以及更早的版本。</td></tr><tr><td><strong>您为什么会看到它？</strong></td><td>某些国家/地区存在监管限制，不允许热点自行在 5 GHz 频段上运行。<strong>只有当 Windows® 10 电脑连接至位于特定（被动）的 5GHz 通道上的无线接入点 （AP） 时，您才能在 5GHz 上使用热点。</strong></td></tr><tr><td><strong>如何解决.</strong></td><td>这种表现是预料之中的，由于存在特定国家的监管限制。但是，对于这些国家/地区，您可以先连接至获批准的 5GHz（被动）通道，然后再启动热点，来使用 5GHz 上的热点。</td></tr></tbody></table></div><h3 id=2-常用wifi信道与频段><a href=#2-%e5%b8%b8%e7%94%a8wifi%e4%bf%a1%e9%81%93%e4%b8%8e%e9%a2%91%e6%ae%b5 class=header-anchor></a>2 常用WiFi信道与频段</h3><ul><li><p><strong>2.4g频段</strong></p><p>2.4 GHz 频段范围内有每隔 5 MHz 分隔的频道14个（除了第14频道与第13频道相隔了 12 MHz）。[2] 40 MHz 频段可以由两个相邻 20 MHz 频段组成。取决于哪个频带是主（控制）频带，哪个频带是从（扩展）频带，路由器可能会显示成 1+5、5+1、9+13、13+9。 <img class=gallery-image data-flex-basis=1000px data-flex-grow=417 height=246 loading=lazy sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src=/redeem/p/windows-tips/index.assets/2.4g.png srcset="/redeem/p/windows-tips/index.assets/2.4g_hu_a1c65d11914478f6.png 800w, /redeem/p/windows-tips/index.assets/2.4g.png 1026w" width=1026></p></li><li><h3 id=5g频段><a href=#5g%e9%a2%91%e6%ae%b5 class=header-anchor></a><strong>5g频段</strong></h3><ul><li><p><strong>5.2G频段</strong></p><p>5.2G的可用信道：36、40、44、48、52、56、60、64； 由于国家使用雷达环境中会与52、56、60、64信道冲突，因此常规模式下建议避开这些雷达信道，以免出现无线终端接入问题。</p><p><img class=gallery-image data-flex-basis=1159px data-flex-grow=483 height=212 loading=lazy sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src=/redeem/p/windows-tips/index.assets/5.2g.png srcset="/redeem/p/windows-tips/index.assets/5.2g_hu_db6b1373a7688714.png 800w, /redeem/p/windows-tips/index.assets/5.2g.png 1024w" width=1024></p></li><li><p><strong>5.5G频段</strong></p><p>5.5GHz 属于 5GHz 频段的一部分，在不同国家和地区具体的频率划分可能会有所不同。在中国，5GHz 频段的划分包括 5.470GHz - 5.725GHz 的频率范围。
+<img class=gallery-image data-flex-basis=1149px data-flex-grow=478 height=214 loading=lazy sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src=/redeem/p/windows-tips/index.assets/5.5g.png srcset="/redeem/p/windows-tips/index.assets/5.5g_hu_da2cb062e9e9e5ed.png 800w, /redeem/p/windows-tips/index.assets/5.5g.png 1025w" width=1025></p></li><li><p><strong>5.8G频段</strong></p><p>5.8GHz频段，<strong>中国开放只有149、153、157、161、165这5个信道</strong>； 其中可支持一组80MHz信道捆绑（149-161）或两组40MHz捆绑（149-153和157-161）； 所以165信道支持20MHz频宽。 165信道不可见是因为当前频宽为20MHz，改频宽后可见。</p><p><img class=gallery-image data-flex-basis=1421px data-flex-grow=592 height=173 loading=lazy sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src=/redeem/p/windows-tips/index.assets/5.8g.png srcset="/redeem/p/windows-tips/index.assets/5.8g_hu_e1b6522c90cfcb87.png 800w, /redeem/p/windows-tips/index.assets/5.8g.png 1025w" width=1025></p></li></ul></li></ul><h2 id=剪切板数量><a href=#%e5%89%aa%e5%88%87%e6%9d%bf%e6%95%b0%e9%87%8f class=header-anchor></a>剪切板数量</h2><h2 id=手动添加开机自启><a href=#%e6%89%8b%e5%8a%a8%e6%b7%bb%e5%8a%a0%e5%bc%80%e6%9c%ba%e8%87%aa%e5%90%af class=header-anchor></a>手动添加开机自启</h2><p><code>Win</code> + <code>R</code></p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-fallback data-lang=fallback><span class=line><span class=cl>shell:startup
+</span></span></code></pre></td></tr></table></div></div><h2 id=卸载顽固><a href=#%e5%8d%b8%e8%bd%bd%e9%a1%bd%e5%9b%ba class=header-anchor></a>卸载顽固</h2><ul><li><p><strong>文件</strong></p><ul><li>everything</li><li>改名重启删除</li></ul></li><li><p><strong>服务</strong></p><ul><li>services.msc</li></ul></li><li><p><strong>注册表</strong></p><ul><li><p>regedit</p></li><li><p>WiseRegCleaner</p></li><li><p>RegistryFinder64</p></li></ul></li></ul><h2 id=右键><a href=#%e5%8f%b3%e9%94%ae class=header-anchor></a>右键</h2><ul><li><p>ContextMenuManager</p></li><li><p>ShellExView</p></li></ul><h2 id=电源计划><a href=#%e7%94%b5%e6%ba%90%e8%ae%a1%e5%88%92 class=header-anchor></a>电源计划</h2><h3 id=guid><a href=#guid class=header-anchor></a>GUID</h3><div class=table-wrapper><table><thead><tr><th><strong>电源计划名称</strong></th><th><strong>对应的 GUID (身份代码)</strong></th><th><strong>模式特点</strong></th></tr></thead><tbody><tr><td><strong>平衡 (Balanced)</strong></td><td><code>381b4222-f694-41f0-9685-ff5bb260df2e</code></td><td>自动平衡性能与能耗，系统默认。</td></tr><tr><td><strong>高性能 (High Performance)</strong></td><td><code>8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c</code></td><td>提高 CPU 频率，牺牲电池续航以换取响应速度。</td></tr><tr><td><strong>节能 (Power Saver)</strong></td><td><code>a1841308-3541-4fab-bc81-f71556f20b4a</code></td><td>限制 CPU 性能并降低屏幕亮度以延长续航。</td></tr><tr><td><strong>卓越性能 (Ultimate)</strong></td><td><code>e9a42b02-d5df-448d-aa00-03f14749eb61</code></td><td>仅限高端 PC，彻底消除微延迟（通常需手动开启）。</td></tr></tbody></table></div><h3 id=powercfg><a href=#powercfg class=header-anchor></a>powercfg</h3><h4 id=1-方案查询与激活><a href=#1-%e6%96%b9%e6%a1%88%e6%9f%a5%e8%af%a2%e4%b8%8e%e6%bf%80%e6%b4%bb class=header-anchor></a>1. 方案查询与激活</h4><ul><li><strong>/LIST</strong>、 <strong>/L</strong>
+列出所有电源方案</li><li><strong>/SETACTIVE &lt;SCHEME_GUID></strong> 、<strong>/S</strong>
+激活指定方案。</li><li><strong>/GETACTIVESCHEME</strong>
+显示当前活动方案。</li></ul><h4 id=2-方案编辑与管理><a href=#2-%e6%96%b9%e6%a1%88%e7%bc%96%e8%be%91%e4%b8%8e%e7%ae%a1%e7%90%86 class=header-anchor></a>2. 方案编辑与管理</h4><ul><li><strong>/DUPLICATESCHEME &lt;SCHEME_GUID> [DEST_GUID]</strong>
+复制电源方案。<code>DEST_GUID</code> 不填则由系统生成。</li><li><strong>/DELETE &lt;SCHEME_GUID></strong>、<strong>/D</strong>
+删除电源方案。</li><li><strong>/CHANGENAME &lt;SCHEME_GUID> &lt;NAME> [DESCRIPTION]</strong>
+修改名称。</li><li><strong>/IMPORT &lt;FILE_PATH> [SCHEME_GUID]</strong>
+导入方案。</li><li><strong>/EXPORT &lt;FILE_PATH> &lt;SCHEME_GUID></strong>
+导出方案。</li></ul><h4 id=3-设置微调-timeouts><a href=#3-%e8%ae%be%e7%bd%ae%e5%be%ae%e8%b0%83-timeouts class=header-anchor></a>3. 设置微调 (Timeouts)</h4><ul><li><strong>/CHANGE &lt;SETTING> &lt;VALUE></strong>、<strong>/X</strong>
+修改当前方案的超时值。<ul><li><code>&lt;SETTING></code>: 必选。可选值包括：<code>-monitor-timeout-ac</code>, <code>-monitor-timeout-dc</code>, <code>-disk-timeout-ac</code>, <code>-disk-timeout-dc</code>, <code>-standby-timeout-ac</code>, <code>-standby-timeout-dc</code>。</li><li><code>&lt;VALUE></code>: 必选。单位为分钟（0 表示从不）。</li></ul></li></ul><h4 id=4-诊断与报告><a href=#4-%e8%af%8a%e6%96%ad%e4%b8%8e%e6%8a%a5%e5%91%8a class=header-anchor></a>4. 诊断与报告</h4><ul><li><strong>/BATTERYREPORT [/OUTPUT &lt;FILE_PATH>] [/XML]</strong>
+生成电池报告。</li><li><strong>/ENERGY [/OUTPUT &lt;FILE_PATH>] [/DURATION &lt;SECONDS>]</strong>
+能效诊断。<ul><li><code>[/DURATION &lt;SECONDS>]</code>: 可选。扫描时长，默认 60 秒。</li></ul></li><li><strong>/REQUESTS</strong>
+查看睡眠拦截。无需参数。</li><li><strong>/LASTWAKE</strong>
+查看上次唤醒源。无需参数。</li></ul><h4 id=5-系统控制与休眠><a href=#5-%e7%b3%bb%e7%bb%9f%e6%8e%a7%e5%88%b6%e4%b8%8e%e4%bc%91%e7%9c%a0 class=header-anchor></a>5. 系统控制与休眠</h4><ul><li><strong>/HIBERNATE {ON|OFF}</strong>、 <strong>/H</strong>
+开关休眠。</li><li><strong>/DEVICEQUERY &lt;QUERY_FLAGS></strong>
+查询设备。<ul><li><code>&lt;QUERY_FLAGS></code>: 必选。常用 <code>wake_armed</code> (查询可唤醒系统的设备)。</li></ul></li></ul><h2 id=文件占用统计><a href=#%e6%96%87%e4%bb%b6%e5%8d%a0%e7%94%a8%e7%bb%9f%e8%ae%a1 class=header-anchor></a>文件占用统计</h2><h3 id=代码><a href=#%e4%bb%a3%e7%a0%81 class=header-anchor></a>代码</h3><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>  1
+</span><span class=lnt>  2
+</span><span class=lnt>  3
+</span><span class=lnt>  4
+</span><span class=lnt>  5
+</span><span class=lnt>  6
+</span><span class=lnt>  7
+</span><span class=lnt>  8
+</span><span class=lnt>  9
+</span><span class=lnt> 10
+</span><span class=lnt> 11
+</span><span class=lnt> 12
+</span><span class=lnt> 13
+</span><span class=lnt> 14
+</span><span class=lnt> 15
+</span><span class=lnt> 16
+</span><span class=lnt> 17
+</span><span class=lnt> 18
+</span><span class=lnt> 19
+</span><span class=lnt> 20
+</span><span class=lnt> 21
+</span><span class=lnt> 22
+</span><span class=lnt> 23
+</span><span class=lnt> 24
+</span><span class=lnt> 25
+</span><span class=lnt> 26
+</span><span class=lnt> 27
+</span><span class=lnt> 28
+</span><span class=lnt> 29
+</span><span class=lnt> 30
+</span><span class=lnt> 31
+</span><span class=lnt> 32
+</span><span class=lnt> 33
+</span><span class=lnt> 34
+</span><span class=lnt> 35
+</span><span class=lnt> 36
+</span><span class=lnt> 37
+</span><span class=lnt> 38
+</span><span class=lnt> 39
+</span><span class=lnt> 40
+</span><span class=lnt> 41
+</span><span class=lnt> 42
+</span><span class=lnt> 43
+</span><span class=lnt> 44
+</span><span class=lnt> 45
+</span><span class=lnt> 46
+</span><span class=lnt> 47
+</span><span class=lnt> 48
+</span><span class=lnt> 49
+</span><span class=lnt> 50
+</span><span class=lnt> 51
+</span><span class=lnt> 52
+</span><span class=lnt> 53
+</span><span class=lnt> 54
+</span><span class=lnt> 55
+</span><span class=lnt> 56
+</span><span class=lnt> 57
+</span><span class=lnt> 58
+</span><span class=lnt> 59
+</span><span class=lnt> 60
+</span><span class=lnt> 61
+</span><span class=lnt> 62
+</span><span class=lnt> 63
+</span><span class=lnt> 64
+</span><span class=lnt> 65
+</span><span class=lnt> 66
+</span><span class=lnt> 67
+</span><span class=lnt> 68
+</span><span class=lnt> 69
+</span><span class=lnt> 70
+</span><span class=lnt> 71
+</span><span class=lnt> 72
+</span><span class=lnt> 73
+</span><span class=lnt> 74
+</span><span class=lnt> 75
+</span><span class=lnt> 76
+</span><span class=lnt> 77
+</span><span class=lnt> 78
+</span><span class=lnt> 79
+</span><span class=lnt> 80
+</span><span class=lnt> 81
+</span><span class=lnt> 82
+</span><span class=lnt> 83
+</span><span class=lnt> 84
+</span><span class=lnt> 85
+</span><span class=lnt> 86
+</span><span class=lnt> 87
+</span><span class=lnt> 88
+</span><span class=lnt> 89
+</span><span class=lnt> 90
+</span><span class=lnt> 91
+</span><span class=lnt> 92
+</span><span class=lnt> 93
+</span><span class=lnt> 94
+</span><span class=lnt> 95
+</span><span class=lnt> 96
+</span><span class=lnt> 97
+</span><span class=lnt> 98
+</span><span class=lnt> 99
+</span><span class=lnt>100
+</span><span class=lnt>101
+</span><span class=lnt>102
+</span><span class=lnt>103
+</span><span class=lnt>104
+</span><span class=lnt>105
+</span><span class=lnt>106
+</span><span class=lnt>107
+</span><span class=lnt>108
+</span><span class=lnt>109
+</span><span class=lnt>110
+</span><span class=lnt>111
+</span><span class=lnt>112
+</span><span class=lnt>113
+</span><span class=lnt>114
+</span><span class=lnt>115
+</span><span class=lnt>116
+</span><span class=lnt>117
+</span><span class=lnt>118
+</span><span class=lnt>119
+</span><span class=lnt>120
+</span><span class=lnt>121
+</span><span class=lnt>122
+</span><span class=lnt>123
+</span><span class=lnt>124
+</span><span class=lnt>125
+</span><span class=lnt>126
+</span><span class=lnt>127
+</span><span class=lnt>128
+</span><span class=lnt>129
+</span><span class=lnt>130
+</span><span class=lnt>131
+</span><span class=lnt>132
+</span><span class=lnt>133
+</span><span class=lnt>134
+</span><span class=lnt>135
+</span><span class=lnt>136
+</span><span class=lnt>137
+</span><span class=lnt>138
+</span><span class=lnt>139
+</span><span class=lnt>140
+</span><span class=lnt>141
+</span><span class=lnt>142
+</span><span class=lnt>143
+</span><span class=lnt>144
+</span><span class=lnt>145
+</span><span class=lnt>146
+</span><span class=lnt>147
+</span><span class=lnt>148
+</span><span class=lnt>149
+</span><span class=lnt>150
+</span><span class=lnt>151
+</span><span class=lnt>152
+</span><span class=lnt>153
+</span><span class=lnt>154
+</span><span class=lnt>155
+</span><span class=lnt>156
+</span><span class=lnt>157
+</span><span class=lnt>158
+</span><span class=lnt>159
+</span><span class=lnt>160
+</span><span class=lnt>161
+</span><span class=lnt>162
+</span><span class=lnt>163
+</span><span class=lnt>164
+</span><span class=lnt>165
+</span><span class=lnt>166
+</span><span class=lnt>167
+</span><span class=lnt>168
+</span><span class=lnt>169
+</span><span class=lnt>170
+</span><span class=lnt>171
+</span><span class=lnt>172
+</span><span class=lnt>173
+</span><span class=lnt>174
+</span><span class=lnt>175
+</span><span class=lnt>176
+</span><span class=lnt>177
+</span><span class=lnt>178
+</span><span class=lnt>179
+</span><span class=lnt>180
+</span><span class=lnt>181
+</span><span class=lnt>182
+</span><span class=lnt>183
+</span><span class=lnt>184
+</span><span class=lnt>185
+</span><span class=lnt>186
+</span><span class=lnt>187
+</span><span class=lnt>188
+</span><span class=lnt>189
+</span><span class=lnt>190
+</span><span class=lnt>191
+</span><span class=lnt>192
+</span><span class=lnt>193
+</span><span class=lnt>194
+</span><span class=lnt>195
+</span><span class=lnt>196
+</span><span class=lnt>197
+</span><span class=lnt>198
+</span><span class=lnt>199
+</span><span class=lnt>200
+</span><span class=lnt>201
+</span><span class=lnt>202
+</span><span class=lnt>203
+</span><span class=lnt>204
+</span><span class=lnt>205
+</span><span class=lnt>206
+</span><span class=lnt>207
+</span><span class=lnt>208
+</span><span class=lnt>209
+</span><span class=lnt>210
+</span><span class=lnt>211
+</span><span class=lnt>212
+</span><span class=lnt>213
+</span><span class=lnt>214
+</span><span class=lnt>215
+</span><span class=lnt>216
+</span><span class=lnt>217
+</span><span class=lnt>218
+</span><span class=lnt>219
+</span><span class=lnt>220
+</span><span class=lnt>221
+</span><span class=lnt>222
+</span><span class=lnt>223
+</span><span class=lnt>224
+</span><span class=lnt>225
+</span><span class=lnt>226
+</span><span class=lnt>227
+</span><span class=lnt>228
+</span><span class=lnt>229
+</span><span class=lnt>230
+</span><span class=lnt>231
+</span><span class=lnt>232
+</span><span class=lnt>233
+</span><span class=lnt>234
+</span><span class=lnt>235
+</span><span class=lnt>236
+</span><span class=lnt>237
+</span><span class=lnt>238
+</span><span class=lnt>239
+</span><span class=lnt>240
+</span><span class=lnt>241
+</span><span class=lnt>242
+</span><span class=lnt>243
+</span><span class=lnt>244
+</span><span class=lnt>245
+</span><span class=lnt>246
+</span><span class=lnt>247
+</span><span class=lnt>248
+</span><span class=lnt>249
+</span><span class=lnt>250
+</span><span class=lnt>251
+</span><span class=lnt>252
+</span><span class=lnt>253
+</span><span class=lnt>254
+</span><span class=lnt>255
+</span><span class=lnt>256
+</span><span class=lnt>257
+</span><span class=lnt>258
+</span><span class=lnt>259
+</span><span class=lnt>260
+</span><span class=lnt>261
+</span><span class=lnt>262
+</span><span class=lnt>263
+</span><span class=lnt>264
+</span><span class=lnt>265
+</span><span class=lnt>266
+</span><span class=lnt>267
+</span><span class=lnt>268
+</span><span class=lnt>269
+</span><span class=lnt>270
+</span><span class=lnt>271
+</span><span class=lnt>272
+</span><span class=lnt>273
+</span><span class=lnt>274
+</span><span class=lnt>275
+</span><span class=lnt>276
+</span><span class=lnt>277
+</span><span class=lnt>278
+</span><span class=lnt>279
+</span><span class=lnt>280
+</span><span class=lnt>281
+</span><span class=lnt>282
+</span><span class=lnt>283
+</span><span class=lnt>284
+</span><span class=lnt>285
+</span><span class=lnt>286
+</span><span class=lnt>287
+</span><span class=lnt>288
+</span><span class=lnt>289
+</span><span class=lnt>290
+</span><span class=lnt>291
+</span><span class=lnt>292
+</span><span class=lnt>293
+</span><span class=lnt>294
+</span><span class=lnt>295
+</span><span class=lnt>296
+</span><span class=lnt>297
+</span><span class=lnt>298
+</span><span class=lnt>299
+</span><span class=lnt>300
+</span><span class=lnt>301
+</span><span class=lnt>302
+</span><span class=lnt>303
+</span><span class=lnt>304
+</span><span class=lnt>305
+</span><span class=lnt>306
+</span><span class=lnt>307
+</span><span class=lnt>308
+</span><span class=lnt>309
+</span><span class=lnt>310
+</span><span class=lnt>311
+</span><span class=lnt>312
+</span><span class=lnt>313
+</span><span class=lnt>314
+</span><span class=lnt>315
+</span><span class=lnt>316
+</span><span class=lnt>317
+</span><span class=lnt>318
+</span><span class=lnt>319
+</span><span class=lnt>320
+</span><span class=lnt>321
+</span><span class=lnt>322
+</span><span class=lnt>323
+</span><span class=lnt>324
+</span><span class=lnt>325
+</span><span class=lnt>326
+</span><span class=lnt>327
+</span><span class=lnt>328
+</span><span class=lnt>329
+</span><span class=lnt>330
+</span><span class=lnt>331
+</span><span class=lnt>332
+</span><span class=lnt>333
+</span><span class=lnt>334
+</span><span class=lnt>335
+</span><span class=lnt>336
+</span><span class=lnt>337
+</span><span class=lnt>338
+</span><span class=lnt>339
+</span><span class=lnt>340
+</span><span class=lnt>341
+</span><span class=lnt>342
+</span><span class=lnt>343
+</span><span class=lnt>344
+</span><span class=lnt>345
+</span><span class=lnt>346
+</span><span class=lnt>347
+</span><span class=lnt>348
+</span><span class=lnt>349
+</span><span class=lnt>350
+</span><span class=lnt>351
+</span><span class=lnt>352
+</span><span class=lnt>353
+</span><span class=lnt>354
+</span><span class=lnt>355
+</span><span class=lnt>356
+</span><span class=lnt>357
+</span><span class=lnt>358
+</span><span class=lnt>359
+</span><span class=lnt>360
+</span><span class=lnt>361
+</span><span class=lnt>362
+</span><span class=lnt>363
+</span><span class=lnt>364
+</span><span class=lnt>365
+</span><span class=lnt>366
+</span><span class=lnt>367
+</span><span class=lnt>368
+</span><span class=lnt>369
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-powershell data-lang=powershell><span class=line><span class=cl><span class=c>#</span><span class=k>Requires</span><span class=w> </span><span class=kd>-Version</span><span class=na> 5.1</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>
+</span></span></span><span class=line><span class=cl><span class=cm>&lt;#
+</span></span></span><span class=line><span class=cl><span class=cm>.</span><span class=sd>SYNOPSIS</span><span class=cm>
+</span></span></span><span class=line><span class=cl><span class=cm>    目录树统计工具 v3.0 — 结合版
+</span></span></span><span class=line><span class=cl><span class=cm>.</span><span class=sd>DESCRIPTION</span><span class=cm>
+</span></span></span><span class=line><span class=cl><span class=cm>    融合两版优势的目录树工具。
+</span></span></span><span class=line><span class=cl><span class=cm>    性能层：一次性 I/O 采集 + 记忆化累计缓存，避免重复查询和重复计算。
+</span></span></span><span class=line><span class=cl><span class=cm>    功能层：通配符排除（连带子内容）、深度超限提示、隐藏过滤、彩色输出、纯文本导出。
+</span></span></span><span class=line><span class=cl><span class=cm>.PARAMETER Path
+</span></span></span><span class=line><span class=cl><span class=cm>    起始路径，默认当前目录。支持 Tab 补全。
+</span></span></span><span class=line><span class=cl><span class=cm>.PARAMETER MaxDepth
+</span></span></span><span class=line><span class=cl><span class=cm>    最大显示深度 (1~20)，默认 2。设为 0 仅显示根目录信息，-1 表示无限制。
+</span></span></span><span class=line><span class=cl><span class=cm>.PARAMETER Exclude
+</span></span></span><span class=line><span class=cl><span class=cm>    要排除的文件夹名称（支持通配符），例如 &#34;bin&#34;,&#34;obj&#34;,&#34;.git&#34;,&#34;node_modules&#34;。
+</span></span></span><span class=line><span class=cl><span class=cm>    排除的文件夹及其所有子内容均不会被采集和显示。
+</span></span></span><span class=line><span class=cl><span class=cm>.PARAMETER IncludeHidden
+</span></span></span><span class=line><span class=cl><span class=cm>    包含隐藏/系统文件夹及 &#34;.&#34; 前缀文件夹。默认排除。
+</span></span></span><span class=line><span class=cl><span class=cm>.PARAMETER ShowSize
+</span></span></span><span class=line><span class=cl><span class=cm>    显示每个文件夹的累计大小（自动转换 B/KB/MB/GB/TB）。
+</span></span></span><span class=line><span class=cl><span class=cm>.PARAMETER OutputFile
+</span></span></span><span class=line><span class=cl><span class=cm>    将纯文本结果导出到指定文件（不含 ANSI 颜色码）。
+</span></span></span><span class=line><span class=cl><span class=cm>.</span><span class=sd>EXAMPLE</span><span class=cm>
+</span></span></span><span class=line><span class=cl><span class=cm>    .\Show-Tree.ps1
+</span></span></span><span class=line><span class=cl><span class=cm>    当前目录，2 级深度，仅显示文件数。
+</span></span></span><span class=line><span class=cl><span class=cm>.</span><span class=sd>EXAMPLE</span><span class=cm>
+</span></span></span><span class=line><span class=cl><span class=cm>    .\Show-Tree.ps1 -MaxDepth 3 -ShowSize -Exclude &#34;node_modules&#34;,&#34;.git&#34;,&#34;bin&#34;,&#34;obj&#34;
+</span></span></span><span class=line><span class=cl><span class=cm>    3 级深度，显示大小，排除常见构建/依赖目录。
+</span></span></span><span class=line><span class=cl><span class=cm>.</span><span class=sd>EXAMPLE</span><span class=cm>
+</span></span></span><span class=line><span class=cl><span class=cm>    .\Show-Tree.ps1 -Path &#34;C:\Projects&#34; -MaxDepth 4 -ShowSize -OutputFile tree.txt
+</span></span></span><span class=line><span class=cl><span class=cm>    指定路径，4 级深度，导出到文件。
+</span></span></span><span class=line><span class=cl><span class=cm>.</span><span class=sd>EXAMPLE</span><span class=cm>
+</span></span></span><span class=line><span class=cl><span class=cm>    .\Show-Tree.ps1 -MaxDepth -1 -IncludeHidden -ShowSize
+</span></span></span><span class=line><span class=cl><span class=cm>    无限制深度，包含隐藏目录，显示大小。
+</span></span></span><span class=line><span class=cl><span class=cm>.</span><span class=sd>NOTES</span><span class=cm>
+</span></span></span><span class=line><span class=cl><span class=cm>    v3.0 结合版 — 性能优化 + 功能完善
+</span></span></span><span class=line><span class=cl><span class=cm>#&gt;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=p>[</span><span class=nb>CmdletBinding</span><span class=p>()]</span>
+</span></span><span class=line><span class=cl><span class=k>param</span><span class=p>(</span>
+</span></span><span class=line><span class=cl>    <span class=p>[</span><span class=nb>Parameter</span><span class=p>(</span><span class=na>Position</span> <span class=p>=</span> <span class=mf>0</span><span class=p>)]</span>
+</span></span><span class=line><span class=cl>    <span class=p>[</span><span class=no>string</span><span class=p>]</span><span class=nv>$Path</span> <span class=p>=</span> <span class=s2>&#34;.&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=p>[</span><span class=nb>ValidateRange</span><span class=p>(</span><span class=mf>-1</span><span class=p>,</span> <span class=mf>20</span><span class=p>)]</span>
+</span></span><span class=line><span class=cl>    <span class=p>[</span><span class=no>int</span><span class=p>]</span><span class=nv>$MaxDepth</span> <span class=p>=</span> <span class=mf>2</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=p>[</span><span class=no>string[]</span><span class=p>]</span><span class=nv>$Exclude</span> <span class=p>=</span> <span class=vm>@</span><span class=p>(),</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=p>[</span><span class=no>switch</span><span class=p>]</span><span class=nv>$IncludeHidden</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=p>[</span><span class=no>switch</span><span class=p>]</span><span class=nv>$ShowSize</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=p>[</span><span class=no>string</span><span class=p>]</span><span class=nv>$OutputFile</span>
+</span></span><span class=line><span class=cl><span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># ═══════════════════════════════════════════════════════════════════</span>
+</span></span><span class=line><span class=cl><span class=c>#  架构: 1.路径验证 → 2.工具函数 → 3.数据采集+过滤+缓存</span>
+</span></span><span class=line><span class=cl><span class=c>#        → 4.递归绘制 → 5.输出+摘要+导出</span>
+</span></span><span class=line><span class=cl><span class=c># ═══════════════════════════════════════════════════════════════════</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># ───────────────────────────────────────────────────────────────────</span>
+</span></span><span class=line><span class=cl><span class=c>#  1. 路径验证</span>
+</span></span><span class=line><span class=cl><span class=c># ───────────────────────────────────────────────────────────────────</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>try</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nv>$rootPath</span> <span class=p>=</span> <span class=p>(</span><span class=nb>Resolve-Path</span> <span class=n>-LiteralPath</span> <span class=nv>$Path</span> <span class=n>-ErrorAction</span> <span class=n>Stop</span><span class=p>).</span><span class=py>Path</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=o>-not</span> <span class=p>(</span><span class=nb>Test-Path</span> <span class=n>-LiteralPath</span> <span class=nv>$rootPath</span> <span class=n>-PathType</span> <span class=n>Container</span><span class=p>))</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=k>throw</span> <span class=s2>&#34;目标路径不是目录&#34;</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=p>}</span> <span class=k>catch</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nb>Write-Host</span> <span class=s2>&#34;</span><span class=se>`n</span><span class=s2>  ✕ 路径无效: </span><span class=nv>$Path</span><span class=s2> — </span><span class=p>$(</span><span class=nv>$_</span><span class=p>.</span><span class=py>Exception</span><span class=p>.</span><span class=n>Message</span><span class=p>)</span><span class=se>`n</span><span class=s2>&#34;</span> <span class=n>-ForegroundColor</span> <span class=n>Red</span>
+</span></span><span class=line><span class=cl>    <span class=n>exit</span> <span class=mf>1</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># ───────────────────────────────────────────────────────────────────</span>
+</span></span><span class=line><span class=cl><span class=c>#  2. 工具函数</span>
+</span></span><span class=line><span class=cl><span class=c># ───────────────────────────────────────────────────────────────────</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># 纯文本导出缓冲（不含 ANSI 转义码）</span>
+</span></span><span class=line><span class=cl><span class=nv>$exportBuf</span> <span class=p>=</span> <span class=p>[</span><span class=no>System.Collections.Generic.List[string]</span><span class=p>]::</span><span class=n>new</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kd>function</span><span class=w> </span><span class=nb>Format-Size([long]$Bytes</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=nv>$Bytes</span> <span class=o>-ge</span> <span class=mf>1</span><span class=p>TB)</span> <span class=p>{</span> <span class=k>return</span> <span class=s2>&#34;{0:N2} TB&#34;</span> <span class=o>-f</span> <span class=p>(</span><span class=nv>$Bytes</span> <span class=p>/</span> <span class=mf>1</span><span class=p>TB)</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=nv>$Bytes</span> <span class=o>-ge</span> <span class=mf>1</span><span class=p>GB)</span> <span class=p>{</span> <span class=k>return</span> <span class=s2>&#34;{0:N2} GB&#34;</span> <span class=o>-f</span> <span class=p>(</span><span class=nv>$Bytes</span> <span class=p>/</span> <span class=mf>1</span><span class=p>GB)</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=nv>$Bytes</span> <span class=o>-ge</span> <span class=mf>1</span><span class=p>MB)</span> <span class=p>{</span> <span class=k>return</span> <span class=s2>&#34;{0:N2} MB&#34;</span> <span class=o>-f</span> <span class=p>(</span><span class=nv>$Bytes</span> <span class=p>/</span> <span class=mf>1</span><span class=p>MB)</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=nv>$Bytes</span> <span class=o>-ge</span> <span class=mf>1</span><span class=p>KB)</span> <span class=p>{</span> <span class=k>return</span> <span class=s2>&#34;{0:N2} KB&#34;</span> <span class=o>-f</span> <span class=p>(</span><span class=nv>$Bytes</span> <span class=p>/</span> <span class=mf>1</span><span class=p>KB)</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=s2>&#34;</span><span class=nv>$Bytes</span><span class=s2> B&#34;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kd>function</span><span class=w> </span><span class=nb>Write-TreeLine</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=cm>&lt;#
+</span></span></span><span class=line><span class=cl><span class=cm>    .</span><span class=sd>DESCRIPTION</span><span class=cm>
+</span></span></span><span class=line><span class=cl><span class=cm>        同时输出到控制台（彩色）和导出缓冲（纯文本）。
+</span></span></span><span class=line><span class=cl><span class=cm>        树形结构线用灰色，文件夹名用青色（可覆盖），统计信息用灰色。
+</span></span></span><span class=line><span class=cl><span class=cm>    #&gt;</span>
+</span></span><span class=line><span class=cl>    <span class=k>param</span><span class=p>(</span>
+</span></span><span class=line><span class=cl>        <span class=p>[</span><span class=no>string</span><span class=p>]</span><span class=nv>$Prefix</span>    <span class=p>=</span> <span class=s2>&#34;&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>        <span class=p>[</span><span class=no>string</span><span class=p>]</span><span class=nv>$Connector</span> <span class=p>=</span> <span class=s2>&#34;&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>        <span class=p>[</span><span class=no>string</span><span class=p>]</span><span class=nv>$Name</span>      <span class=p>=</span> <span class=s2>&#34;&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>        <span class=p>[</span><span class=no>string</span><span class=p>]</span><span class=nv>$Suffix</span>    <span class=p>=</span> <span class=s2>&#34;&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>        <span class=p>[</span><span class=no>ConsoleColor</span><span class=p>]</span><span class=nv>$NameColor</span> <span class=p>=</span> <span class=s2>&#34;Cyan&#34;</span>
+</span></span><span class=line><span class=cl>    <span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=nv>$Prefix</span><span class=p>)</span>    <span class=p>{</span> <span class=nb>Write-Host</span> <span class=nv>$Prefix</span>    <span class=n>-ForegroundColor</span> <span class=n>DarkGray</span> <span class=n>-NoNewline</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=nv>$Connector</span><span class=p>)</span> <span class=p>{</span> <span class=nb>Write-Host</span> <span class=nv>$Connector</span> <span class=n>-ForegroundColor</span> <span class=n>DarkGray</span> <span class=n>-NoNewline</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=nb>Write-Host</span> <span class=nv>$Name</span> <span class=n>-ForegroundColor</span> <span class=nv>$NameColor</span> <span class=n>-NoNewline</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=nv>$Suffix</span><span class=p>)</span>    <span class=p>{</span> <span class=nb>Write-Host</span> <span class=nv>$Suffix</span>    <span class=n>-ForegroundColor</span> <span class=n>DarkGray</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=k>else</span>            <span class=p>{</span> <span class=nb>Write-Host</span> <span class=s2>&#34;&#34;</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=nv>$exportBuf</span><span class=p>.</span><span class=py>Add</span><span class=p>(</span><span class=s2>&#34;</span><span class=nv>${Prefix}${Connector}${Name}${Suffix}</span><span class=s2>&#34;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kd>function</span><span class=w> </span><span class=nb>Write-Info</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>param</span><span class=p>(</span>
+</span></span><span class=line><span class=cl>        <span class=p>[</span><span class=no>string</span><span class=p>]</span><span class=nv>$Text</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>        <span class=p>[</span><span class=no>ConsoleColor</span><span class=p>]</span><span class=nv>$Color</span> <span class=p>=</span> <span class=s2>&#34;Gray&#34;</span>
+</span></span><span class=line><span class=cl>    <span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=nb>Write-Host</span> <span class=nv>$Text</span> <span class=n>-ForegroundColor</span> <span class=nv>$Color</span>
+</span></span><span class=line><span class=cl>    <span class=nv>$exportBuf</span><span class=p>.</span><span class=py>Add</span><span class=p>(</span><span class=nv>$Text</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># ───────────────────────────────────────────────────────────────────</span>
+</span></span><span class=line><span class=cl><span class=c>#  3. 一次性数据采集（单次 I/O，后续纯内存操作）</span>
+</span></span><span class=line><span class=cl><span class=c># ───────────────────────────────────────────────────────────────────</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nv>$sw</span> <span class=p>=</span> <span class=p>[</span><span class=no>System.Diagnostics.Stopwatch</span><span class=p>]::</span><span class=n>StartNew</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># 3a. 全量采集（-Force 包含隐藏项）</span>
+</span></span><span class=line><span class=cl><span class=nv>$allFiles</span> <span class=p>=</span> <span class=vm>@</span><span class=p>(</span><span class=nb>Get-ChildItem</span> <span class=n>-LiteralPath</span> <span class=nv>$rootPath</span> <span class=o>-File</span>      <span class=n>-Recurse</span> <span class=n>-Force</span> <span class=n>-ErrorAction</span> <span class=n>SilentlyContinue</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=nv>$allDirs</span>  <span class=p>=</span> <span class=vm>@</span><span class=p>(</span><span class=nb>Get-ChildItem</span> <span class=n>-LiteralPath</span> <span class=nv>$rootPath</span> <span class=n>-Directory</span> <span class=n>-Recurse</span> <span class=n>-Force</span> <span class=n>-ErrorAction</span> <span class=n>SilentlyContinue</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># 3b. 过滤：排除隐藏/系统（属性 + &#34;.&#34; 前缀）</span>
+</span></span><span class=line><span class=cl><span class=k>if</span> <span class=p>(</span><span class=o>-not</span> <span class=nv>$IncludeHidden</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nv>$isHidden</span> <span class=p>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=p>(</span><span class=nv>$_</span><span class=p>.</span><span class=py>Attributes</span> <span class=o>-band</span> <span class=p>[</span><span class=no>IO.FileAttributes</span><span class=p>]::</span><span class=n>Hidden</span><span class=p>)</span> <span class=o>-or</span>
+</span></span><span class=line><span class=cl>        <span class=p>(</span><span class=nv>$_</span><span class=p>.</span><span class=py>Attributes</span> <span class=o>-band</span> <span class=p>[</span><span class=no>IO.FileAttributes</span><span class=p>]::</span><span class=n>System</span><span class=p>)</span> <span class=o>-or</span>
+</span></span><span class=line><span class=cl>        <span class=nv>$_</span><span class=p>.</span><span class=py>Name</span><span class=p>.</span><span class=py>StartsWith</span><span class=p>(</span><span class=s1>&#39;.&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=nv>$allDirs</span>  <span class=p>=</span> <span class=vm>@</span><span class=p>(</span><span class=nv>$allDirs</span>  <span class=p>|</span> <span class=nb>Where-Object</span> <span class=p>{</span> <span class=o>-not</span> <span class=p>(&amp;</span> <span class=nv>$isHidden</span><span class=p>)</span> <span class=p>})</span>
+</span></span><span class=line><span class=cl>    <span class=nv>$allFiles</span> <span class=p>=</span> <span class=vm>@</span><span class=p>(</span><span class=nv>$allFiles</span> <span class=p>|</span> <span class=nb>Where-Object</span> <span class=p>{</span> <span class=o>-not</span> <span class=p>(&amp;</span> <span class=nv>$isHidden</span><span class=p>)</span> <span class=p>})</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># 3c. 过滤：通配符排除（连带排除所有子目录和子文件）</span>
+</span></span><span class=line><span class=cl><span class=k>if</span> <span class=p>(</span><span class=nv>$Exclude</span><span class=p>.</span><span class=py>Count</span> <span class=o>-gt</span> <span class=mf>0</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=c># 收集命中排除规则的目录完整路径</span>
+</span></span><span class=line><span class=cl>    <span class=nv>$excludedRoots</span> <span class=p>=</span> <span class=p>[</span><span class=no>System.Collections.Generic.List[string]</span><span class=p>]::</span><span class=n>new</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>    <span class=k>foreach</span> <span class=p>(</span><span class=nv>$dir</span> <span class=k>in</span> <span class=nv>$allDirs</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=k>foreach</span> <span class=p>(</span><span class=nv>$pattern</span> <span class=k>in</span> <span class=nv>$Exclude</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>            <span class=k>if</span> <span class=p>(</span><span class=nv>$dir</span><span class=p>.</span><span class=py>Name</span> <span class=o>-like</span> <span class=nv>$pattern</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>                <span class=nv>$excludedRoots</span><span class=p>.</span><span class=py>Add</span><span class=p>(</span><span class=nv>$dir</span><span class=p>.</span><span class=n>FullName</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>                <span class=k>break</span>
+</span></span><span class=line><span class=cl>            <span class=p>}</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=nv>$excludedRoots</span><span class=p>.</span><span class=py>Count</span> <span class=o>-gt</span> <span class=mf>0</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=c># 判断路径是否在排除范围内（自身或子路径）</span>
+</span></span><span class=line><span class=cl>        <span class=nv>$isUnderExcluded</span> <span class=p>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>            <span class=k>param</span><span class=p>([</span><span class=no>string</span><span class=p>]</span><span class=nv>$FullPath</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>            <span class=k>foreach</span> <span class=p>(</span><span class=nv>$er</span> <span class=k>in</span> <span class=nv>$excludedRoots</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>                <span class=k>if</span> <span class=p>(</span><span class=nv>$FullPath</span><span class=p>.</span><span class=py>Equals</span><span class=p>(</span><span class=nv>$er</span><span class=p>,</span> <span class=p>[</span><span class=no>StringComparison</span><span class=p>]::</span><span class=n>OrdinalIgnoreCase</span><span class=p>)</span> <span class=o>-or</span>
+</span></span><span class=line><span class=cl>                    <span class=nv>$FullPath</span><span class=p>.</span><span class=py>StartsWith</span><span class=p>(</span><span class=nv>$er</span> <span class=p>+</span> <span class=p>[</span><span class=no>IO.Path</span><span class=p>]::</span><span class=n>DirectorySeparatorChar</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>                                         <span class=p>[</span><span class=no>StringComparison</span><span class=p>]::</span><span class=n>OrdinalIgnoreCase</span><span class=p>))</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>                    <span class=k>return</span> <span class=vm>$true</span>
+</span></span><span class=line><span class=cl>                <span class=p>}</span>
+</span></span><span class=line><span class=cl>            <span class=p>}</span>
+</span></span><span class=line><span class=cl>            <span class=k>return</span> <span class=vm>$false</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>        <span class=nv>$allDirs</span>  <span class=p>=</span> <span class=vm>@</span><span class=p>(</span><span class=nv>$allDirs</span>  <span class=p>|</span> <span class=nb>Where-Object</span> <span class=p>{</span> <span class=o>-not</span> <span class=p>(&amp;</span> <span class=nv>$isUnderExcluded</span> <span class=nv>$_</span><span class=p>.</span><span class=n>FullName</span><span class=p>)</span> <span class=p>})</span>
+</span></span><span class=line><span class=cl>        <span class=nv>$allFiles</span> <span class=p>=</span> <span class=vm>@</span><span class=p>(</span><span class=nv>$allFiles</span> <span class=p>|</span> <span class=nb>Where-Object</span> <span class=p>{</span> <span class=o>-not</span> <span class=p>(&amp;</span> <span class=nv>$isUnderExcluded</span> <span class=nv>$_</span><span class=p>.</span><span class=n>FullName</span><span class=p>)</span> <span class=p>})</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># 3d. 构建数据结构</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># 直属文件统计（按所在目录路径分组）</span>
+</span></span><span class=line><span class=cl><span class=nv>$DirectStats</span> <span class=p>=</span> <span class=vm>@</span><span class=p>{}</span>
+</span></span><span class=line><span class=cl><span class=k>foreach</span> <span class=p>(</span><span class=nv>$f</span> <span class=k>in</span> <span class=nv>$allFiles</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nv>$d</span> <span class=p>=</span> <span class=nv>$f</span><span class=p>.</span><span class=py>DirectoryName</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=o>-not</span> <span class=nv>$DirectStats</span><span class=p>.</span><span class=py>ContainsKey</span><span class=p>(</span><span class=nv>$d</span><span class=p>))</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=nv>$DirectStats</span><span class=p>[</span><span class=nv>$d</span><span class=p>]</span> <span class=p>=</span> <span class=vm>@</span><span class=p>{</span> <span class=n>Count</span> <span class=p>=</span> <span class=mf>0</span><span class=p>;</span> <span class=n>Size</span> <span class=p>=</span> <span class=p>[</span><span class=no>long</span><span class=p>]</span><span class=mf>0</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=nv>$DirectStats</span><span class=p>[</span><span class=nv>$d</span><span class=p>].</span><span class=n>Count</span><span class=p>++</span>
+</span></span><span class=line><span class=cl>    <span class=nv>$DirectStats</span><span class=p>[</span><span class=nv>$d</span><span class=p>].</span><span class=py>Size</span> <span class=p>+=</span> <span class=nv>$f</span><span class=p>.</span><span class=py>Length</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># 父目录 → 子目录列表 映射</span>
+</span></span><span class=line><span class=cl><span class=nv>$ChildrenMap</span> <span class=p>=</span> <span class=vm>@</span><span class=p>{}</span>
+</span></span><span class=line><span class=cl><span class=k>foreach</span> <span class=p>(</span><span class=nv>$dir</span> <span class=k>in</span> <span class=nv>$allDirs</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nv>$parent</span> <span class=p>=</span> <span class=nv>$dir</span><span class=p>.</span><span class=py>Parent</span><span class=p>.</span><span class=py>FullName</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=o>-not</span> <span class=nv>$ChildrenMap</span><span class=p>.</span><span class=py>ContainsKey</span><span class=p>(</span><span class=nv>$parent</span><span class=p>))</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=nv>$ChildrenMap</span><span class=p>[</span><span class=nv>$parent</span><span class=p>]</span> <span class=p>=</span> <span class=p>[</span><span class=no>System.Collections.Generic.List[IO.DirectoryInfo]</span><span class=p>]::</span><span class=n>new</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=nv>$ChildrenMap</span><span class=p>[</span><span class=nv>$parent</span><span class=p>].</span><span class=py>Add</span><span class=p>(</span><span class=nv>$dir</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># 3e. 记忆化累计统计（每个目录仅计算一次，含所有子孙的文件数和大小）</span>
+</span></span><span class=line><span class=cl><span class=nv>$_cumCache</span> <span class=p>=</span> <span class=vm>@</span><span class=p>{}</span>
+</span></span><span class=line><span class=cl><span class=kd>function</span><span class=w> </span><span class=nb>Get-CumStats([string]$DirPath</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=nv>$_cumCache</span><span class=p>.</span><span class=py>ContainsKey</span><span class=p>(</span><span class=nv>$DirPath</span><span class=p>))</span> <span class=p>{</span> <span class=k>return</span> <span class=nv>$_cumCache</span><span class=p>[</span><span class=nv>$DirPath</span><span class=p>]</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=nv>$count</span> <span class=p>=</span> <span class=mf>0</span><span class=p>;</span> <span class=nv>$size</span> <span class=p>=</span> <span class=p>[</span><span class=no>long</span><span class=p>]</span><span class=mf>0</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=c># 加上本目录直属文件</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=nv>$DirectStats</span><span class=p>.</span><span class=py>ContainsKey</span><span class=p>(</span><span class=nv>$DirPath</span><span class=p>))</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=nv>$count</span> <span class=p>+=</span> <span class=nv>$DirectStats</span><span class=p>[</span><span class=nv>$DirPath</span><span class=p>].</span><span class=py>Count</span>
+</span></span><span class=line><span class=cl>        <span class=nv>$size</span>  <span class=p>+=</span> <span class=nv>$DirectStats</span><span class=p>[</span><span class=nv>$DirPath</span><span class=p>].</span><span class=py>Size</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=c># 递归加上所有子目录</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=nv>$ChildrenMap</span><span class=p>.</span><span class=py>ContainsKey</span><span class=p>(</span><span class=nv>$DirPath</span><span class=p>))</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=k>foreach</span> <span class=p>(</span><span class=nv>$child</span> <span class=k>in</span> <span class=nv>$ChildrenMap</span><span class=p>[</span><span class=nv>$DirPath</span><span class=p>])</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>            <span class=nv>$r</span> <span class=p>=</span> <span class=nb>Get-CumStats</span> <span class=nv>$child</span><span class=p>.</span><span class=py>FullName</span>
+</span></span><span class=line><span class=cl>            <span class=nv>$count</span> <span class=p>+=</span> <span class=nv>$r</span><span class=p>.</span><span class=py>Count</span>
+</span></span><span class=line><span class=cl>            <span class=nv>$size</span>  <span class=p>+=</span> <span class=nv>$r</span><span class=p>.</span><span class=py>Size</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=nv>$result</span> <span class=p>=</span> <span class=vm>@</span><span class=p>{</span> <span class=n>Count</span> <span class=p>=</span> <span class=nv>$count</span><span class=p>;</span> <span class=n>Size</span> <span class=p>=</span> <span class=nv>$size</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=nv>$_cumCache</span><span class=p>[</span><span class=nv>$DirPath</span><span class=p>]</span> <span class=p>=</span> <span class=nv>$result</span>
+</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=nv>$result</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># 预计算根目录统计（副作用：所有子孙目录的统计也一并缓存）</span>
+</span></span><span class=line><span class=cl><span class=nv>$rootStats</span> <span class=p>=</span> <span class=nb>Get-CumStats</span> <span class=nv>$rootPath</span>
+</span></span><span class=line><span class=cl><span class=nv>$sw</span><span class=p>.</span><span class=py>Stop</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># ───────────────────────────────────────────────────────────────────</span>
+</span></span><span class=line><span class=cl><span class=c>#  4. 树形递归绘制（前缀追踪法）</span>
+</span></span><span class=line><span class=cl><span class=c># ───────────────────────────────────────────────────────────────────</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nv>$script:ShownFolders</span> <span class=p>=</span> <span class=mf>0</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=kd>function</span><span class=w> </span><span class=nb>Show-Tree</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>param</span><span class=p>(</span>
+</span></span><span class=line><span class=cl>        <span class=p>[</span><span class=no>string</span><span class=p>]</span><span class=nv>$DirPath</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>        <span class=p>[</span><span class=no>int</span><span class=p>]</span><span class=nv>$Level</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>        <span class=p>[</span><span class=no>string</span><span class=p>]</span><span class=nv>$Prefix</span> <span class=p>=</span> <span class=s2>&#34;&#34;</span>
+</span></span><span class=line><span class=cl>    <span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=c># 深度限制</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=nv>$MaxDepth</span> <span class=o>-ne</span> <span class=mf>-1</span> <span class=o>-and</span> <span class=nv>$Level</span> <span class=o>-ge</span> <span class=nv>$MaxDepth</span><span class=p>)</span> <span class=p>{</span> <span class=k>return</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=o>-not</span> <span class=nv>$ChildrenMap</span><span class=p>.</span><span class=py>ContainsKey</span><span class=p>(</span><span class=nv>$DirPath</span><span class=p>))</span> <span class=p>{</span> <span class=k>return</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=c># 按名称排序子目录</span>
+</span></span><span class=line><span class=cl>    <span class=nv>$children</span> <span class=p>=</span> <span class=vm>@</span><span class=p>(</span><span class=nv>$ChildrenMap</span><span class=p>[</span><span class=nv>$DirPath</span><span class=p>]</span> <span class=p>|</span> <span class=nb>Sort-Object</span> <span class=n>Name</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=nv>$n</span> <span class=p>=</span> <span class=nv>$children</span><span class=p>.</span><span class=py>Count</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=nv>$n</span> <span class=o>-eq</span> <span class=mf>0</span><span class=p>)</span> <span class=p>{</span> <span class=k>return</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=k>for</span> <span class=p>(</span><span class=nv>$i</span> <span class=p>=</span> <span class=mf>0</span><span class=p>;</span> <span class=nv>$i</span> <span class=o>-lt</span> <span class=nv>$n</span><span class=p>;</span> <span class=nv>$i</span><span class=p>++)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=nv>$child</span>  <span class=p>=</span> <span class=nv>$children</span><span class=p>[</span><span class=nv>$i</span><span class=p>]</span>
+</span></span><span class=line><span class=cl>        <span class=nv>$isLast</span> <span class=p>=</span> <span class=p>(</span><span class=nv>$i</span> <span class=o>-eq</span> <span class=nv>$n</span> <span class=p>-</span> <span class=mf>1</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>        <span class=c># 连接符：中间项 ├──，末尾项 └──</span>
+</span></span><span class=line><span class=cl>        <span class=nv>$connector</span>   <span class=p>=</span> <span class=k>if</span> <span class=p>(</span><span class=nv>$isLast</span><span class=p>)</span> <span class=p>{</span> <span class=s2>&#34;└── &#34;</span> <span class=p>}</span> <span class=k>else</span> <span class=p>{</span> <span class=s2>&#34;├── &#34;</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>        <span class=c># 下一级前缀：末尾项不续竖线，非末尾项续竖线</span>
+</span></span><span class=line><span class=cl>        <span class=nv>$childPrefix</span> <span class=p>=</span> <span class=k>if</span> <span class=p>(</span><span class=nv>$isLast</span><span class=p>)</span> <span class=p>{</span> <span class=nv>$Prefix</span> <span class=p>+</span> <span class=s2>&#34;    &#34;</span> <span class=p>}</span> <span class=k>else</span> <span class=p>{</span> <span class=nv>$Prefix</span> <span class=p>+</span> <span class=s2>&#34;│   &#34;</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>        <span class=c># 累计统计标签（已缓存，O(1)）</span>
+</span></span><span class=line><span class=cl>        <span class=nv>$stats</span> <span class=p>=</span> <span class=nb>Get-CumStats</span> <span class=nv>$child</span><span class=p>.</span><span class=py>FullName</span>
+</span></span><span class=line><span class=cl>        <span class=nv>$suffix</span> <span class=p>=</span> <span class=s2>&#34;  [文件: </span><span class=p>$(</span><span class=nv>$stats</span><span class=p>.</span><span class=n>Count</span><span class=p>)</span><span class=s2>&#34;</span>
+</span></span><span class=line><span class=cl>        <span class=k>if</span> <span class=p>(</span><span class=nv>$ShowSize</span><span class=p>)</span> <span class=p>{</span> <span class=nv>$suffix</span> <span class=p>+=</span> <span class=s2>&#34; | </span><span class=p>$(</span><span class=nb>Format-Size</span> <span class=nv>$stats</span><span class=p>.</span><span class=n>Size</span><span class=p>)</span><span class=s2>&#34;</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>        <span class=nv>$suffix</span> <span class=p>+=</span> <span class=s2>&#34;]&#34;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>        <span class=nb>Write-TreeLine</span> <span class=n>-Prefix</span> <span class=nv>$Prefix</span> <span class=n>-Connector</span> <span class=nv>$connector</span> <span class=n>-Name</span> <span class=nv>$child</span><span class=p>.</span><span class=py>Name</span> <span class=n>-Suffix</span> <span class=nv>$suffix</span>
+</span></span><span class=line><span class=cl>        <span class=nv>$script:ShownFolders</span><span class=p>++</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>        <span class=c># 递归子级 或 深度超限提示</span>
+</span></span><span class=line><span class=cl>        <span class=nv>$canRecurse</span>  <span class=p>=</span> <span class=p>(</span><span class=nv>$MaxDepth</span> <span class=o>-eq</span> <span class=mf>-1</span><span class=p>)</span> <span class=o>-or</span> <span class=p>(</span><span class=nv>$Level</span> <span class=p>+</span> <span class=mf>1</span> <span class=o>-lt</span> <span class=nv>$MaxDepth</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>        <span class=nv>$hasChildren</span> <span class=p>=</span> <span class=nv>$ChildrenMap</span><span class=p>.</span><span class=py>ContainsKey</span><span class=p>(</span><span class=nv>$child</span><span class=p>.</span><span class=n>FullName</span><span class=p>)</span> <span class=o>-and</span>
+</span></span><span class=line><span class=cl>                       <span class=nv>$ChildrenMap</span><span class=p>[</span><span class=nv>$child</span><span class=p>.</span><span class=n>FullName</span><span class=p>].</span><span class=py>Count</span> <span class=o>-gt</span> <span class=mf>0</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>        <span class=k>if</span> <span class=p>(</span><span class=nv>$canRecurse</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>            <span class=nb>Show-Tree</span> <span class=n>-DirPath</span> <span class=nv>$child</span><span class=p>.</span><span class=py>FullName</span> <span class=n>-Level</span> <span class=p>(</span><span class=nv>$Level</span> <span class=p>+</span> <span class=mf>1</span><span class=p>)</span> <span class=n>-Prefix</span> <span class=nv>$childPrefix</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>        <span class=k>elseif</span> <span class=p>(</span><span class=nv>$hasChildren</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>            <span class=c># 深度已达上限，提示被折叠的子文件夹数量</span>
+</span></span><span class=line><span class=cl>            <span class=nv>$subCount</span> <span class=p>=</span> <span class=nv>$ChildrenMap</span><span class=p>[</span><span class=nv>$child</span><span class=p>.</span><span class=n>FullName</span><span class=p>].</span><span class=py>Count</span>
+</span></span><span class=line><span class=cl>            <span class=nb>Write-TreeLine</span> <span class=n>-Prefix</span> <span class=nv>$childPrefix</span> <span class=n>-Connector</span> <span class=s2>&#34;└── &#34;</span> <span class=p>`</span>
+</span></span><span class=line><span class=cl>                           <span class=n>-Name</span> <span class=s2>&#34;(··· 还有 </span><span class=nv>$subCount</span><span class=s2> 个子文件夹)&#34;</span> <span class=n>-NameColor</span> <span class=n>DarkGray</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># ───────────────────────────────────────────────────────────────────</span>
+</span></span><span class=line><span class=cl><span class=c>#  5. 输出</span>
+</span></span><span class=line><span class=cl><span class=c># ───────────────────────────────────────────────────────────────────</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nv>$line</span> <span class=p>=</span> <span class=s2>&#34;━&#34;</span> <span class=p>*</span> <span class=mf>52</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># ── 头部 ──</span>
+</span></span><span class=line><span class=cl><span class=nb>Write-Host</span> <span class=s2>&#34;&#34;</span>
+</span></span><span class=line><span class=cl><span class=nb>Write-Host</span> <span class=s2>&#34;  </span><span class=nv>$line</span><span class=s2>&#34;</span> <span class=n>-ForegroundColor</span> <span class=n>DarkYellow</span>
+</span></span><span class=line><span class=cl><span class=nb>Write-Host</span> <span class=s2>&#34;   目录树统计工具  v3.0&#34;</span> <span class=n>-ForegroundColor</span> <span class=n>Yellow</span>
+</span></span><span class=line><span class=cl><span class=nb>Write-Host</span> <span class=s2>&#34;  </span><span class=nv>$line</span><span class=s2>&#34;</span> <span class=n>-ForegroundColor</span> <span class=n>DarkYellow</span>
+</span></span><span class=line><span class=cl><span class=nb>Write-Host</span> <span class=s2>&#34;&#34;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nv>$exportBuf</span><span class=p>.</span><span class=py>Add</span><span class=p>(</span><span class=s2>&#34;  </span><span class=nv>$line</span><span class=s2>&#34;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=nv>$exportBuf</span><span class=p>.</span><span class=py>Add</span><span class=p>(</span><span class=s2>&#34;   目录树统计工具  v3.0&#34;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=nv>$exportBuf</span><span class=p>.</span><span class=py>Add</span><span class=p>(</span><span class=s2>&#34;  </span><span class=nv>$line</span><span class=s2>&#34;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=nv>$exportBuf</span><span class=p>.</span><span class=py>Add</span><span class=p>(</span><span class=s2>&#34;&#34;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># 参数信息</span>
+</span></span><span class=line><span class=cl><span class=nv>$depthLabel</span> <span class=p>=</span> <span class=k>if</span> <span class=p>(</span><span class=nv>$MaxDepth</span> <span class=o>-eq</span> <span class=mf>-1</span><span class=p>)</span> <span class=p>{</span> <span class=s2>&#34;无限制&#34;</span> <span class=p>}</span> <span class=k>else</span> <span class=p>{</span> <span class=s2>&#34;</span><span class=nv>${MaxDepth}</span><span class=s2> 级&#34;</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=nb>Write-Info</span> <span class=s2>&#34;  路径: </span><span class=nv>$rootPath</span><span class=s2>&#34;</span>
+</span></span><span class=line><span class=cl><span class=nb>Write-Info</span> <span class=s2>&#34;  深度: </span><span class=nv>$depthLabel</span><span class=s2>&#34;</span>
+</span></span><span class=line><span class=cl><span class=k>if</span> <span class=p>(</span><span class=nv>$Exclude</span><span class=p>.</span><span class=py>Count</span> <span class=o>-gt</span> <span class=mf>0</span><span class=p>)</span> <span class=p>{</span> <span class=nb>Write-Info</span> <span class=s2>&#34;  排除: </span><span class=p>$(</span><span class=nv>$Exclude</span> <span class=n>-join</span> <span class=s1>&#39;, &#39;</span><span class=p>)</span><span class=s2>&#34;</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=k>if</span> <span class=p>(</span><span class=nv>$IncludeHidden</span><span class=p>)</span>        <span class=p>{</span> <span class=nb>Write-Info</span> <span class=s2>&#34;  模式: 包含隐藏文件夹&#34;</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nb>Write-Host</span> <span class=s2>&#34;&#34;</span>
+</span></span><span class=line><span class=cl><span class=nv>$exportBuf</span><span class=p>.</span><span class=py>Add</span><span class=p>(</span><span class=s2>&#34;&#34;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># ── 根节点 ──</span>
+</span></span><span class=line><span class=cl><span class=nv>$rootName</span> <span class=p>=</span> <span class=nb>Split-Path</span> <span class=nv>$rootPath</span> <span class=n>-Leaf</span>
+</span></span><span class=line><span class=cl><span class=k>if</span> <span class=p>([</span><span class=no>string</span><span class=p>]::</span><span class=n>IsNullOrEmpty</span><span class=p>(</span><span class=nv>$rootName</span><span class=p>))</span> <span class=p>{</span> <span class=nv>$rootName</span> <span class=p>=</span> <span class=nv>$rootPath</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nv>$rootSuffix</span> <span class=p>=</span> <span class=s2>&#34;  [文件: </span><span class=p>$(</span><span class=nv>$rootStats</span><span class=p>.</span><span class=n>Count</span><span class=p>)</span><span class=s2>&#34;</span>
+</span></span><span class=line><span class=cl><span class=k>if</span> <span class=p>(</span><span class=nv>$ShowSize</span><span class=p>)</span> <span class=p>{</span> <span class=nv>$rootSuffix</span> <span class=p>+=</span> <span class=s2>&#34; | </span><span class=p>$(</span><span class=nb>Format-Size</span> <span class=nv>$rootStats</span><span class=p>.</span><span class=n>Size</span><span class=p>)</span><span class=s2>&#34;</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=nv>$rootSuffix</span> <span class=p>+=</span> <span class=s2>&#34;]&#34;</span>
+</span></span><span class=line><span class=cl><span class=nb>Write-TreeLine</span> <span class=n>-Name</span> <span class=nv>$rootName</span> <span class=n>-Suffix</span> <span class=nv>$rootSuffix</span> <span class=n>-NameColor</span> <span class=n>White</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># ── 树 ──</span>
+</span></span><span class=line><span class=cl><span class=nb>Show-Tree</span> <span class=n>-DirPath</span> <span class=nv>$rootPath</span> <span class=n>-Level</span> <span class=mf>0</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>if</span> <span class=p>(</span><span class=nv>$script:ShownFolders</span> <span class=o>-eq</span> <span class=mf>0</span> <span class=o>-and</span> <span class=nv>$MaxDepth</span> <span class=o>-ne</span> <span class=mf>0</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nb>Write-Info</span> <span class=s2>&#34;  (无子文件夹)&#34;</span> <span class=n>-Color</span> <span class=n>DarkGray</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># ── 摘要 ──</span>
+</span></span><span class=line><span class=cl><span class=nv>$elapsed</span> <span class=p>=</span> <span class=nv>$sw</span><span class=p>.</span><span class=py>Elapsed</span>
+</span></span><span class=line><span class=cl><span class=nv>$timeStr</span> <span class=p>=</span> <span class=k>if</span> <span class=p>(</span><span class=nv>$elapsed</span><span class=p>.</span><span class=py>TotalSeconds</span> <span class=o>-lt</span> <span class=mf>1</span><span class=p>)</span> <span class=p>{</span> <span class=s2>&#34;&lt; 1 秒&#34;</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>           <span class=k>else</span> <span class=p>{</span> <span class=s2>&#34;{0:N1} 秒&#34;</span> <span class=o>-f</span> <span class=nv>$elapsed</span><span class=p>.</span><span class=py>TotalSeconds</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nb>Write-Host</span> <span class=s2>&#34;&#34;</span>
+</span></span><span class=line><span class=cl><span class=nb>Write-Host</span> <span class=s2>&#34;  </span><span class=nv>$line</span><span class=s2>&#34;</span> <span class=n>-ForegroundColor</span> <span class=n>DarkYellow</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nb>Write-Host</span> <span class=s2>&#34;  文件夹: &#34;</span> <span class=n>-ForegroundColor</span> <span class=n>Gray</span>   <span class=n>-NoNewline</span>
+</span></span><span class=line><span class=cl><span class=nb>Write-Host</span> <span class=nv>$script:ShownFolders</span>               <span class=n>-ForegroundColor</span> <span class=n>Cyan</span>   <span class=n>-NoNewline</span>
+</span></span><span class=line><span class=cl><span class=nb>Write-Host</span> <span class=s2>&#34;  │  文件: &#34;</span> <span class=n>-ForegroundColor</span> <span class=n>Gray</span>   <span class=n>-NoNewline</span>
+</span></span><span class=line><span class=cl><span class=nb>Write-Host</span> <span class=nv>$rootStats</span><span class=p>.</span><span class=py>Count</span>                   <span class=n>-ForegroundColor</span> <span class=n>Cyan</span>   <span class=n>-NoNewline</span>
+</span></span><span class=line><span class=cl><span class=k>if</span> <span class=p>(</span><span class=nv>$ShowSize</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=nb>Write-Host</span> <span class=s2>&#34;  │  大小: &#34;</span> <span class=n>-ForegroundColor</span> <span class=n>Gray</span>   <span class=n>-NoNewline</span>
+</span></span><span class=line><span class=cl>    <span class=nb>Write-Host</span> <span class=p>(</span><span class=nb>Format-Size</span> <span class=nv>$rootStats</span><span class=p>.</span><span class=n>Size</span><span class=p>)</span>  <span class=n>-ForegroundColor</span> <span class=n>Cyan</span>   <span class=n>-NoNewline</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=nb>Write-Host</span> <span class=s2>&#34;  │  耗时: &#34;</span> <span class=n>-ForegroundColor</span> <span class=n>Gray</span>   <span class=n>-NoNewline</span>
+</span></span><span class=line><span class=cl><span class=nb>Write-Host</span> <span class=nv>$timeStr</span>                           <span class=n>-ForegroundColor</span> <span class=n>Cyan</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nb>Write-Host</span> <span class=s2>&#34;  </span><span class=nv>$line</span><span class=s2>&#34;</span> <span class=n>-ForegroundColor</span> <span class=n>DarkYellow</span>
+</span></span><span class=line><span class=cl><span class=nb>Write-Host</span> <span class=s2>&#34;&#34;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># 纯文本摘要（导出用）</span>
+</span></span><span class=line><span class=cl><span class=nv>$summaryPlain</span> <span class=p>=</span> <span class=s2>&#34;  文件夹: </span><span class=p>$(</span><span class=nv>$script:ShownFolders</span><span class=p>)</span><span class=s2>  │  文件: </span><span class=p>$(</span><span class=nv>$rootStats</span><span class=p>.</span><span class=n>Count</span><span class=p>)</span><span class=s2>&#34;</span>
+</span></span><span class=line><span class=cl><span class=k>if</span> <span class=p>(</span><span class=nv>$ShowSize</span><span class=p>)</span> <span class=p>{</span> <span class=nv>$summaryPlain</span> <span class=p>+=</span> <span class=s2>&#34;  │  大小: </span><span class=p>$(</span><span class=nb>Format-Size</span> <span class=nv>$rootStats</span><span class=p>.</span><span class=n>Size</span><span class=p>)</span><span class=s2>&#34;</span> <span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=nv>$summaryPlain</span> <span class=p>+=</span> <span class=s2>&#34;  │  耗时: </span><span class=nv>$timeStr</span><span class=s2>&#34;</span>
+</span></span><span class=line><span class=cl><span class=nv>$exportBuf</span><span class=p>.</span><span class=py>Add</span><span class=p>(</span><span class=s2>&#34;&#34;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=nv>$exportBuf</span><span class=p>.</span><span class=py>Add</span><span class=p>(</span><span class=s2>&#34;  </span><span class=nv>$line</span><span class=s2>&#34;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=nv>$exportBuf</span><span class=p>.</span><span class=py>Add</span><span class=p>(</span><span class=nv>$summaryPlain</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=nv>$exportBuf</span><span class=p>.</span><span class=py>Add</span><span class=p>(</span><span class=s2>&#34;  </span><span class=nv>$line</span><span class=s2>&#34;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=nv>$exportBuf</span><span class=p>.</span><span class=py>Add</span><span class=p>(</span><span class=s2>&#34;&#34;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># ── 导出 ──</span>
+</span></span><span class=line><span class=cl><span class=k>if</span> <span class=p>(</span><span class=nv>$OutputFile</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=k>try</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=nv>$exportBuf</span> <span class=n>-join</span> <span class=s2>&#34;</span><span class=se>`r`n</span><span class=s2>&#34;</span> <span class=p>|</span> <span class=nb>Out-File</span> <span class=n>-FilePath</span> <span class=nv>$OutputFile</span> <span class=n>-Encoding</span> <span class=n>UTF8</span> <span class=n>-ErrorAction</span> <span class=n>Stop</span>
+</span></span><span class=line><span class=cl>        <span class=nb>Write-Host</span> <span class=s2>&#34;  ✓ 已导出: </span><span class=nv>$OutputFile</span><span class=se>`n</span><span class=s2>&#34;</span> <span class=n>-ForegroundColor</span> <span class=n>Green</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span> <span class=k>catch</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=nb>Write-Host</span> <span class=s2>&#34;  ✕ 导出失败: </span><span class=p>$(</span><span class=nv>$_</span><span class=p>.</span><span class=py>Exception</span><span class=p>.</span><span class=n>Message</span><span class=p>)</span><span class=se>`n</span><span class=s2>&#34;</span> <span class=n>-ForegroundColor</span> <span class=n>Red</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><h3 id=使用><a href=#%e4%bd%bf%e7%94%a8 class=header-anchor></a>使用</h3><h4 id=前置><a href=#%e5%89%8d%e7%bd%ae class=header-anchor></a>前置</h4><ul><li><p>执行策略</p><p>PowerShell 默认禁止运行脚本。首次使用前，需在<strong>管理员权限的 PowerShell</strong> 中执行：</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-powershell data-lang=powershell><span class=line><span class=cl><span class=c># 查看当前策略</span>
+</span></span><span class=line><span class=cl><span class=nb>Get-ExecutionPolicy</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c># 允许本地脚本运行（推荐）</span>
+</span></span><span class=line><span class=cl><span class=nb>Set-ExecutionPolicy</span> <span class=n>RemoteSigned</span> <span class=n>-Scope</span> <span class=n>CurrentUser</span>
+</span></span></code></pre></td></tr></table></div></div><div class=table-wrapper><table><thead><tr><th>策略</th><th>说明</th></tr></thead><tbody><tr><td><code>Restricted</code></td><td>禁止所有脚本（默认）</td></tr><tr><td><code>RemoteSigned</code></td><td>本地脚本可运行，网络下载的需签名（推荐）</td></tr><tr><td><code>Unrestricted</code></td><td>所有脚本均可运行（不推荐）</td></tr></tbody></table></div></li></ul><hr><h4 id=用法><a href=#%e7%94%a8%e6%b3%95 class=header-anchor></a>用法</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-powershell data-lang=powershell><span class=line><span class=cl><span class=p>.\</span><span class=nb>Show-Tree</span><span class=p>.</span><span class=py>ps1</span> <span class=p>[</span><span class=n>-Path</span> <span class=p>&lt;</span><span class=n>string</span><span class=p>&gt;]</span> <span class=p>[</span><span class=n>-MaxDepth</span> <span class=p>&lt;</span><span class=n>int</span><span class=p>&gt;]</span> <span class=p>[</span><span class=n>-Exclude</span> <span class=p>&lt;</span><span class=n>string</span><span class=p>[]&gt;]</span>
+</span></span><span class=line><span class=cl>                <span class=p>[</span><span class=n>-IncludeHidden</span><span class=p>]</span> <span class=p>[</span><span class=n>-ShowSize</span><span class=p>]</span> <span class=p>[</span><span class=n>-OutputFile</span> <span class=p>&lt;</span><span class=n>string</span><span class=p>&gt;]</span>
+</span></span></code></pre></td></tr></table></div></div><ol><li><p><code>-Path</code></p><p>位置参数，第 0 位（可省略参数名）</p></li><li><p><code>-MaxDepth</code></p><ul><li>默认值：2</li><li>范围：<code>-1</code> ~ <code>20</code></li></ul></li><li><p><code>-Exclude</code></p><ul><li>默认值：@()</li><li>通配符：<code>*</code> <code>？</code> <code>[abc]</code></li><li>示例：-Exclude &ldquo;<em>cache</em>&rdquo;,".*",&ldquo;tmp&rdquo;</li><li>子文件连带排除</li></ul></li><li><p><code>-IncludeHidden</code></p></li><li><p><code>-ShowSize</code></p></li><li><p><code>-OutputFile</code></p><ul><li>示例：-OutputFile &ldquo;tree.txt&rdquo;</li></ul></li></ol><hr><h4 id=场景><a href=#%e5%9c%ba%e6%99%af class=header-anchor></a>场景</h4><ul><li>快速了解项目结构</li></ul><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-powershell data-lang=powershell><span class=line><span class=cl><span class=p>.\</span><span class=nb>Show-Tree</span><span class=p>.</span><span class=py>ps1</span> <span class=n>-MaxDepth</span> <span class=mf>2</span>
+</span></span></code></pre></td></tr></table></div></div><ul><li>前端项目（排除依赖目录）</li></ul><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-powershell data-lang=powershell><span class=line><span class=cl><span class=p>.\</span><span class=nb>Show-Tree</span><span class=p>.</span><span class=py>ps1</span> <span class=n>-MaxDepth</span> <span class=mf>3</span> <span class=n>-ShowSize</span> <span class=n>-Exclude</span> <span class=s2>&#34;node_modules&#34;</span><span class=p>,</span><span class=s2>&#34;.next&#34;</span><span class=p>,</span><span class=s2>&#34;dist&#34;</span><span class=p>,</span><span class=s2>&#34;.git&#34;</span>
+</span></span></code></pre></td></tr></table></div></div><ul><li>NET 项目（排除构建产物）</li></ul><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-powershell data-lang=powershell><span class=line><span class=cl><span class=p>.\</span><span class=nb>Show-Tree</span><span class=p>.</span><span class=py>ps1</span> <span class=n>-MaxDepth</span> <span class=mf>3</span> <span class=n>-ShowSize</span> <span class=n>-Exclude</span> <span class=s2>&#34;bin&#34;</span><span class=p>,</span><span class=s2>&#34;obj&#34;</span><span class=p>,</span><span class=s2>&#34;.vs&#34;</span><span class=p>,</span><span class=s2>&#34;packages&#34;</span>
+</span></span></code></pre></td></tr></table></div></div><ul><li>Python 项目</li></ul><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-powershell data-lang=powershell><span class=line><span class=cl><span class=p>.\</span><span class=nb>Show-Tree</span><span class=p>.</span><span class=py>ps1</span> <span class=n>-MaxDepth</span> <span class=mf>3</span> <span class=n>-ShowSize</span> <span class=n>-Exclude</span> <span class=s2>&#34;__pycache__&#34;</span><span class=p>,</span><span class=s2>&#34;.venv&#34;</span><span class=p>,</span><span class=s2>&#34;*.egg-info&#34;</span><span class=p>,</span><span class=s2>&#34;dist&#34;</span><span class=p>,</span><span class=s2>&#34;.git&#34;</span>
+</span></span></code></pre></td></tr></table></div></div><ul><li>全盘一级概览</li></ul><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-powershell data-lang=powershell><span class=line><span class=cl><span class=p>.\</span><span class=nb>Show-Tree</span><span class=p>.</span><span class=py>ps1</span> <span class=n>-Path</span> <span class=s2>&#34;C:\&#34;</span> <span class=n>-MaxDepth</span> <span class=mf>1</span> <span class=n>-ShowSize</span>
+</span></span></code></pre></td></tr></table></div></div><ul><li>生成项目文档用的树形文本</li></ul><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-powershell data-lang=powershell><span class=line><span class=cl><span class=p>.\</span><span class=nb>Show-Tree</span><span class=p>.</span><span class=py>ps1</span> <span class=n>-MaxDepth</span> <span class=mf>4</span> <span class=n>-ShowSize</span> <span class=n>-Exclude</span> <span class=s2>&#34;node_modules&#34;</span><span class=p>,</span><span class=s2>&#34;.git&#34;</span><span class=p>,</span><span class=s2>&#34;bin&#34;</span><span class=p>,</span><span class=s2>&#34;obj&#34;</span> <span class=n>-OutputFile</span> <span class=nb>project-structure</span><span class=p>.</span><span class=py>txt</span>
+</span></span></code></pre></td></tr></table></div></div><ul><li>查找占用空间大的目录</li></ul><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-powershell data-lang=powershell><span class=line><span class=cl><span class=p>.\</span><span class=nb>Show-Tree</span><span class=p>.</span><span class=py>ps1</span> <span class=n>-Path</span> <span class=s2>&#34;D:\&#34;</span> <span class=n>-MaxDepth</span> <span class=mf>2</span> <span class=n>-ShowSize</span> <span class=n>-IncludeHidden</span>
+</span></span></code></pre></td></tr></table></div></div><ul><li>批量导出多个项目的目录树</li></ul><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-powershell data-lang=powershell><span class=line><span class=cl><span class=vm>@</span><span class=p>(</span><span class=s2>&#34;ProjectA&#34;</span><span class=p>,</span> <span class=s2>&#34;ProjectB&#34;</span><span class=p>,</span> <span class=s2>&#34;ProjectC&#34;</span><span class=p>)</span> <span class=p>|</span> <span class=nb>ForEach-Object</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=p>.\</span><span class=nb>Show-Tree</span><span class=p>.</span><span class=py>ps1</span> <span class=n>-Path</span> <span class=s2>&#34;D:\Projects\</span><span class=nv>$_</span><span class=s2>&#34;</span> <span class=n>-MaxDepth</span> <span class=mf>2</span> <span class=n>-ShowSize</span> <span class=n>-Exclude</span> <span class=s2>&#34;node_modules&#34;</span><span class=p>,</span><span class=s2>&#34;.git&#34;</span> <span class=n>-OutputFile</span> <span class=s2>&#34;</span><span class=nv>$_</span><span class=s2>-tree.txt&#34;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><h2 id=wt-conda-激活函数><a href=#wt-conda-%e6%bf%80%e6%b4%bb%e5%87%bd%e6%95%b0 class=header-anchor></a>WT conda 激活函数</h2><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span><span class=lnt>6
+</span><span class=lnt>7
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-powershell data-lang=powershell><span class=line><span class=cl><span class=kd>function</span><span class=w> </span><span class=nb>Conda_myenv-Init</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=p>.</span> <span class=s2>&#34;E:\anaconda3\shell\condabin\conda-hook.ps1&#34;</span>
+</span></span><span class=line><span class=cl>    <span class=n>conda</span> <span class=n>activate</span> <span class=n>myenv</span>
+</span></span><span class=line><span class=cl>    <span class=nb>Write-Host</span> <span class=s2>&#34;conda myenv initialized ...&#34;</span> <span class=n>-ForegroundColor</span> <span class=n>Cyan</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nb>Set-Alias</span> <span class=n>condai</span> <span class=nb>Conda_myenv-Init</span>
+</span></span></code></pre></td></tr></table></div></div><h2 id=powershell-executionpolicy执行策略系统性介绍><a href=#powershell-executionpolicy%e6%89%a7%e8%a1%8c%e7%ad%96%e7%95%a5%e7%b3%bb%e7%bb%9f%e6%80%a7%e4%bb%8b%e7%bb%8d class=header-anchor></a>PowerShell ExecutionPolicy（执行策略）系统性介绍</h2><h3 id=一概述><a href=#%e4%b8%80%e6%a6%82%e8%bf%b0 class=header-anchor></a>一、概述</h3><p><strong>ExecutionPolicy（执行策略）</strong> 是 PowerShell 的一项<strong>安全配置机制</strong>，用于控制以下三个核心问题：</p><ol><li><strong>能否运行脚本</strong>（<code>.ps1</code>、<code>.psm1</code>、<code>.psd1</code> 等文件）</li><li><strong>运行哪些来源的脚本</strong>（本地 vs 网络下载）</li><li><strong>运行前是否需要签名或确认</strong></li></ol><h4 id=关键定位><a href=#%e5%85%b3%e9%94%ae%e5%ae%9a%e4%bd%8d class=header-anchor></a>关键定位</h4><blockquote><p>⚠️ <strong>执行策略不是安全边界，而是“安全护栏”</strong></p><p>它的设计目标是防止用户<strong>无意中</strong>执行恶意脚本，而不是阻止<strong>有意绕过</strong>的用户。微软官方文档明确指出：执行策略可以被多种方式绕过，不应作为安全防御手段。</p></blockquote><h4 id=与组策略的关系><a href=#%e4%b8%8e%e7%bb%84%e7%ad%96%e7%95%a5%e7%9a%84%e5%85%b3%e7%b3%bb class=header-anchor></a>与组策略的关系</h4><p>执行策略可以由<strong>组策略</strong>管理，此时用户无法通过命令修改，这使它在企业环境中成为一种实际的管理控制手段。</p><h3 id=二执行策略的六大级别><a href=#%e4%ba%8c%e6%89%a7%e8%a1%8c%e7%ad%96%e7%95%a5%e7%9a%84%e5%85%ad%e5%a4%a7%e7%ba%a7%e5%88%ab class=header-anchor></a>二、执行策略的六大级别</h3><h4 id=1-restricted受限><a href=#1-restricted%e5%8f%97%e9%99%90 class=header-anchor></a>1️⃣ Restricted（受限）</h4><div class=table-wrapper><table><thead><tr><th>项目</th><th>说明</th></tr></thead><tbody><tr><td>行为</td><td><strong>禁止运行任何脚本文件</strong></td></tr><tr><td>允许</td><td>仅允许交互式逐条命令</td></tr><tr><td>默认于</td><td><strong>Windows 客户端</strong>（Windows 10/11 的 Windows PowerShell 5.1）</td></tr><tr><td>适用</td><td>锁定性环境、不使用脚本的工作站</td></tr></tbody></table></div><h4 id=2-remotesigned远程签名><a href=#2-remotesigned%e8%bf%9c%e7%a8%8b%e7%ad%be%e5%90%8d class=header-anchor></a>2️⃣ RemoteSigned（远程签名）</h4><div class=table-wrapper><table><thead><tr><th>项目</th><th>说明</th></tr></thead><tbody><tr><td>行为</td><td>本地脚本直接运行；<strong>网络下载脚本必须带可信数字签名</strong></td></tr><tr><td>判定依据</td><td>NTFS 的 <strong>Zone.Identifier</strong> 标记（标记文件来源于 Internet）</td></tr><tr><td>默认于</td><td><strong>Windows Server 2012 R2 及更高版本</strong></td></tr><tr><td>适用</td><td><strong>日常开发的最佳平衡点</strong>（官方推荐）</td></tr></tbody></table></div><blockquote><p>💡 “本地脚本”指未带 Zone 标记的文件。用 <code>Unblock-File</code> 可移除网络标记，但请先确认脚本安全。</p></blockquote><h4 id=3-allsigned全部签名><a href=#3-allsigned%e5%85%a8%e9%83%a8%e7%ad%be%e5%90%8d class=header-anchor></a>3️⃣ AllSigned（全部签名）</h4><div class=table-wrapper><table><thead><tr><th>项目</th><th>说明</th></tr></thead><tbody><tr><td>行为</td><td><strong>所有脚本</strong>（含本地自编）都必须有可信发布者签名</td></tr><tr><td>提示</td><td>首次运行签名脚本、或脚本被修改后，均需确认</td></tr><tr><td>优点</td><td>安全性最高，可追溯脚本来源</td></tr><tr><td>缺点</td><td>管理成本高（需要代码签名证书），自己写的脚本也需签名</td></tr></tbody></table></div><h4 id=4-unrestricted不受限><a href=#4-unrestricted%e4%b8%8d%e5%8f%97%e9%99%90 class=header-anchor></a>4️⃣ Unrestricted（不受限）</h4><div class=table-wrapper><table><thead><tr><th>项目</th><th>说明</th></tr></thead><tbody><tr><td>行为</td><td>允许运行所有脚本</td></tr><tr><td>提示</td><td>网络下载脚本运行前<strong>弹出确认提示</strong></td></tr><tr><td>默认于</td><td><strong>非 Windows 平台</strong>（Linux/macOS）的默认值且不可更改</td></tr><tr><td>风险</td><td>较高，仅适合脚本来源完全可控的环境</td></tr></tbody></table></div><h4 id=5-bypass绕过><a href=#5-bypass%e7%bb%95%e8%bf%87 class=header-anchor></a>5️⃣ Bypass（绕过）</h4><div class=table-wrapper><table><thead><tr><th>项目</th><th>说明</th></tr></thead><tbody><tr><td>行为</td><td>无任何限制、<strong>无任何警告提示</strong></td></tr><tr><td>适用</td><td>程序安装器、CI/CD 自动化、嵌入式场景</td></tr><tr><td>风险</td><td>最高，<strong>绝不建议长期设置</strong></td></tr></tbody></table></div><h4 id=6-undefined未定义><a href=#6-undefined%e6%9c%aa%e5%ae%9a%e4%b9%89 class=header-anchor></a>6️⃣ Undefined（未定义）</h4><div class=table-wrapper><table><thead><tr><th>项目</th><th>说明</th></tr></thead><tbody><tr><td>行为</td><td>该作用域未设置策略，<strong>继承上层作用域</strong>的设置</td></tr><tr><td>说明</td><td>移除策略时使用；所有作用域均为 Undefined 时按平台默认值处理</td></tr></tbody></table></div><h4 id=策略级别安全强度对比><a href=#%e7%ad%96%e7%95%a5%e7%ba%a7%e5%88%ab%e5%ae%89%e5%85%a8%e5%bc%ba%e5%ba%a6%e5%af%b9%e6%af%94 class=header-anchor></a>策略级别安全强度对比</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-fallback data-lang=fallback><span class=line><span class=cl>安全性 高 ← AllSigned &gt; RemoteSigned &gt; Unrestricted &gt; Bypass → 低
+</span></span><span class=line><span class=cl>便利性 高 ← Bypass &gt; Unrestricted &gt; RemoteSigned &gt; AllSigned → 低
+</span></span><span class=line><span class=cl>（Restricted 为禁止一切，位于另一极端）
+</span></span></code></pre></td></tr></table></div></div><hr><h3 id=三五大作用域与优先级><a href=#%e4%b8%89%e4%ba%94%e5%a4%a7%e4%bd%9c%e7%94%a8%e5%9f%9f%e4%b8%8e%e4%bc%98%e5%85%88%e7%ba%a7 class=header-anchor></a>三、五大作用域与优先级</h3><p>执行策略按以下<strong>优先级从高到低</strong>生效，高优先级设置会覆盖低优先级：</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span><span class=lnt>6
+</span><span class=lnt>7
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-fallback data-lang=fallback><span class=line><span class=cl>┌─────────────────────────────────────────────────────┐
+</span></span><span class=line><span class=cl>│  ① MachinePolicy   计算机组策略   ← 不可被命令覆盖    │
+</span></span><span class=line><span class=cl>│  ② UserPolicy      用户组策略      ← 不可被命令覆盖    │
+</span></span><span class=line><span class=cl>│  ③ Process         当前会话        ← 临时性，内存中     │
+</span></span><span class=line><span class=cl>│  ④ CurrentUser     当前用户        ← 注册表 HKCU       │
+</span></span><span class=line><span class=cl>│  ⑤ LocalMachine    本机所有用户    ← 注册表 HKLM       │
+</span></span><span class=line><span class=cl>└─────────────────────────────────────────────────────┘
+</span></span></code></pre></td></tr></table></div></div><h4 id=各作用域详细说明><a href=#%e5%90%84%e4%bd%9c%e7%94%a8%e5%9f%9f%e8%af%a6%e7%bb%86%e8%af%b4%e6%98%8e class=header-anchor></a>各作用域详细说明</h4><div class=table-wrapper><table><thead><tr><th>作用域</th><th>存储位置</th><th>生效范围</th><th style=text-align:center>需管理员</th><th style=text-align:center>持久性</th></tr></thead><tbody><tr><td><code>MachinePolicy</code></td><td>组策略注册表区</td><td>计算机所有用户</td><td style=text-align:center>✅</td><td style=text-align:center>持久</td></tr><tr><td><code>UserPolicy</code></td><td>组策略注册表区</td><td>当前用户</td><td style=text-align:center>✅</td><td style=text-align:center>持久</td></tr><tr><td><code>Process</code></td><td><strong>进程内存</strong>（<code>$env:PSExecutionPolicyPreference</code>）</td><td>当前 PowerShell 会话</td><td style=text-align:center>❌</td><td style=text-align:center>会话关闭即消失</td></tr><tr><td><code>CurrentUser</code></td><td><code>HKCU:\Software\Microsoft\PowerShell\1\ShellIds\Microsoft.PowerShell</code></td><td>当前 Windows 用户</td><td style=text-align:center>❌</td><td style=text-align:center>持久</td></tr><tr><td><code>LocalMachine</code></td><td><code>HKLM:\Software\Microsoft\PowerShell\1\ShellIds\Microsoft.PowerShell</code></td><td>本机所有用户</td><td style=text-align:center>✅</td><td style=text-align:center>持久</td></tr></tbody></table></div><h4 id=优先级的实际意义><a href=#%e4%bc%98%e5%85%88%e7%ba%a7%e7%9a%84%e5%ae%9e%e9%99%85%e6%84%8f%e4%b9%89 class=header-anchor></a>优先级的实际意义</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-fallback data-lang=fallback><span class=line><span class=cl>示例：LocalMachine = Restricted，CurrentUser = RemoteSigned
+</span></span><span class=line><span class=cl>→ 实际生效：RemoteSigned（CurrentUser 优先级更高）
+</span></span><span class=line><span class=cl>示例：UserPolicy = AllSigned，CurrentUser = Bypass
+</span></span><span class=line><span class=cl>→ 实际生效：AllSigned（组策略无法被用户设置覆盖）
+</span></span></code></pre></td></tr></table></div></div><hr><h3 id=四不同版本的默认策略><a href=#%e5%9b%9b%e4%b8%8d%e5%90%8c%e7%89%88%e6%9c%ac%e7%9a%84%e9%bb%98%e8%ae%a4%e7%ad%96%e7%95%a5 class=header-anchor></a>四、不同版本的默认策略</h3><div class=table-wrapper><table><thead><tr><th>环境</th><th>默认策略</th><th style=text-align:center>可否更改</th></tr></thead><tbody><tr><td>Windows 客户端（Windows PowerShell 5.1）</td><td><code>Restricted</code></td><td style=text-align:center>✅</td></tr><tr><td>Windows Server 2012 R2+（Windows PowerShell 5.1）</td><td><code>RemoteSigned</code></td><td style=text-align:center>✅</td></tr><tr><td><strong>PowerShell 7（Windows）</strong></td><td><code>RemoteSigned</code></td><td style=text-align:center>✅</td></tr><tr><td><strong>PowerShell 7（Linux / macOS）</strong></td><td><code>Unrestricted</code></td><td style=text-align:center>❌ <strong>唯一支持的策略，无法更改</strong></td></tr></tbody></table></div><blockquote><p>💡 注意：Windows PowerShell 5.1 与 PowerShell 7 的执行策略<strong>相互独立</strong>，各自存储。在 PowerShell 7 中查看时显示为 <code>PowerShellCore</code> 作用域。</p></blockquote><h4 id=powershell-7-的执行策略查看><a href=#powershell-7-%e7%9a%84%e6%89%a7%e8%a1%8c%e7%ad%96%e7%95%a5%e6%9f%a5%e7%9c%8b class=header-anchor></a>PowerShell 7 的执行策略查看</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-powershell data-lang=powershell><span class=line><span class=cl><span class=nb>Get-ExecutionPolicy</span> <span class=n>-List</span>
+</span></span><span class=line><span class=cl><span class=c># 输出中会出现：</span>
+</span></span><span class=line><span class=cl><span class=c>#        Scope ExecutionPolicy</span>
+</span></span><span class=line><span class=cl><span class=c>#        ----- ---------------</span>
+</span></span><span class=line><span class=cl><span class=c>#  PowerShellCore       Undefined   ← PowerShell 7 专属作用域</span>
+</span></span></code></pre></td></tr></table></div></div><hr><h3 id=五查看与设置操作><a href=#%e4%ba%94%e6%9f%a5%e7%9c%8b%e4%b8%8e%e8%ae%be%e7%bd%ae%e6%93%8d%e4%bd%9c class=header-anchor></a>五、查看与设置操作</h3><h4 id=1-查看策略><a href=#1-%e6%9f%a5%e7%9c%8b%e7%ad%96%e7%95%a5 class=header-anchor></a>1. 查看策略</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-powershell data-lang=powershell><span class=line><span class=cl><span class=c># 查看当前最终生效的策略</span>
+</span></span><span class=line><span class=cl><span class=nb>Get-ExecutionPolicy</span>
+</span></span><span class=line><span class=cl><span class=c># 查看所有作用域的策略列表</span>
+</span></span><span class=line><span class=cl><span class=nb>Get-ExecutionPolicy</span> <span class=n>-List</span>
+</span></span></code></pre></td></tr></table></div></div><h4 id=2-设置策略><a href=#2-%e8%ae%be%e7%bd%ae%e7%ad%96%e7%95%a5 class=header-anchor></a>2. 设置策略</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-powershell data-lang=powershell><span class=line><span class=cl><span class=c># 标准语法</span>
+</span></span><span class=line><span class=cl><span class=nb>Set-ExecutionPolicy</span> <span class=n>-ExecutionPolicy</span> <span class=p>&lt;</span><span class=n>策略名</span><span class=p>&gt;</span> <span class=n>-Scope</span> <span class=p>&lt;</span><span class=n>作用域</span><span class=p>&gt;</span>
+</span></span><span class=line><span class=cl><span class=c># 推荐设置（无需管理员权限）</span>
+</span></span><span class=line><span class=cl><span class=nb>Set-ExecutionPolicy</span> <span class=n>RemoteSigned</span> <span class=n>-Scope</span> <span class=n>CurrentUser</span>
+</span></span><span class=line><span class=cl><span class=c># 全局设置（需管理员）</span>
+</span></span><span class=line><span class=cl><span class=nb>Set-ExecutionPolicy</span> <span class=n>RemoteSigned</span> <span class=n>-Scope</span> <span class=n>LocalMachine</span>
+</span></span><span class=line><span class=cl><span class=c># 会话级临时设置（关闭窗口即失效）</span>
+</span></span><span class=line><span class=cl><span class=nb>Set-ExecutionPolicy</span> <span class=n>Bypass</span> <span class=n>-Scope</span> <span class=k>Process</span>
+</span></span><span class=line><span class=cl><span class=c># 跳过确认提示</span>
+</span></span><span class=line><span class=cl><span class=nb>Set-ExecutionPolicy</span> <span class=n>RemoteSigned</span> <span class=n>-Scope</span> <span class=n>CurrentUser</span> <span class=n>-Force</span>
+</span></span></code></pre></td></tr></table></div></div><h4 id=3-移除策略恢复为-undefined><a href=#3-%e7%a7%bb%e9%99%a4%e7%ad%96%e7%95%a5%e6%81%a2%e5%a4%8d%e4%b8%ba-undefined class=header-anchor></a>3. 移除策略（恢复为 Undefined）</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-powershell data-lang=powershell><span class=line><span class=cl><span class=nb>Set-ExecutionPolicy</span> <span class=n>Undefined</span> <span class=n>-Scope</span> <span class=n>CurrentUser</span>
+</span></span></code></pre></td></tr></table></div></div><h4 id=4-单次运行脚本不受策略限制><a href=#4-%e5%8d%95%e6%ac%a1%e8%bf%90%e8%a1%8c%e8%84%9a%e6%9c%ac%e4%b8%8d%e5%8f%97%e7%ad%96%e7%95%a5%e9%99%90%e5%88%b6 class=header-anchor></a>4. 单次运行脚本不受策略限制</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-powershell data-lang=powershell><span class=line><span class=cl><span class=c># 仅对该脚本进程生效，不影响系统配置</span>
+</span></span><span class=line><span class=cl><span class=n>powershell</span><span class=p>.</span><span class=py>exe</span> <span class=n>-ExecutionPolicy</span> <span class=n>Bypass</span> <span class=o>-File</span> <span class=p>.\</span><span class=n>script</span><span class=p>.</span><span class=py>ps1</span>
+</span></span><span class=line><span class=cl><span class=n>pwsh</span><span class=p>.</span><span class=py>exe</span> <span class=n>-ExecutionPolicy</span> <span class=n>Bypass</span> <span class=o>-File</span> <span class=p>.\</span><span class=n>script</span><span class=p>.</span><span class=py>ps1</span>
+</span></span></code></pre></td></tr></table></div></div><h4 id=5参数取值枚举规范><a href=#5%e5%8f%82%e6%95%b0%e5%8f%96%e5%80%bc%e6%9e%9a%e4%b8%be%e8%a7%84%e8%8c%83 class=header-anchor></a>5.参数取值枚举规范</h4><h5 id=551--executionpolicy-的合法取值共-7-个><a href=#551--executionpolicy-%e7%9a%84%e5%90%88%e6%b3%95%e5%8f%96%e5%80%bc%e5%85%b1-7-%e4%b8%aa class=header-anchor></a>5.5.1 <code>-ExecutionPolicy</code> 的合法取值（共 7 个）</h5><div class=table-wrapper><table><thead><tr><th>取值</th><th>行为定义</th></tr></thead><tbody><tr><td><code>AllSigned</code></td><td>所有脚本与配置文件（含本地编写）均须由可信发布者签名</td></tr><tr><td><code>Bypass</code></td><td>不阻止任何内容，无警告、无提示</td></tr><tr><td><code>Default</code></td><td>重置为平台默认：Windows <strong>客户端</strong> → <code>Restricted</code>；Windows <strong>服务器</strong> → <code>RemoteSigned</code></td></tr><tr><td><code>RemoteSigned</code></td><td>网络下载的脚本/配置文件须可信签名，本地脚本可直接运行</td></tr><tr><td><code>Restricted</code></td><td>不加载配置文件、不运行任何脚本（Windows 客户端默认）</td></tr><tr><td><code>Undefined</code></td><td>该作用域不设置策略（用于<strong>移除</strong>已有设置）；所有作用域均为 <code>Undefined</code> 时生效策略为 <code>Restricted</code></td></tr><tr><td><code>Unrestricted</code></td><td>加载所有配置文件并运行所有脚本；网络下载的未签名脚本运行前弹确认提示（PowerShell 6.0+ 非 Windows 平台默认且不可更改）</td></tr></tbody></table></div><h5 id=552--scope-的合法取值共-5-个><a href=#552--scope-%e7%9a%84%e5%90%88%e6%b3%95%e5%8f%96%e5%80%bc%e5%85%b1-5-%e4%b8%aa class=header-anchor></a>5.5.2 <code>-Scope</code> 的合法取值（共 5 个）</h5><div class=table-wrapper><table><thead><tr><th>取值</th><th>生效范围</th><th>存储位置</th><th style=text-align:center>可否由 cmdlet 设置</th></tr></thead><tbody><tr><td><code>MachinePolicy</code></td><td>计算机所有用户</td><td>组策略</td><td style=text-align:center>❌ <strong>不可</strong>（由组策略管理）</td></tr><tr><td><code>UserPolicy</code></td><td>当前用户</td><td>组策略</td><td style=text-align:center>❌ <strong>不可</strong>（由组策略管理）</td></tr><tr><td><code>Process</code></td><td>仅当前 PowerShell 会话</td><td>环境变量 <code>$Env:PSExecutionPolicyPreference</code>，会话关闭即删除</td><td style=text-align:center>✅</td></tr><tr><td><code>CurrentUser</code></td><td>仅当前用户</td><td>注册表 <code>HKEY_CURRENT_USER</code></td><td style=text-align:center>✅</td></tr><tr><td><code>LocalMachine</code></td><td>本机所有用户</td><td>注册表 <code>HKEY_LOCAL_MACHINE</code></td><td style=text-align:center>✅（需管理员权限）</td></tr></tbody></table></div><blockquote><p>⚠️ <strong>写入限制</strong>：<code>Set-ExecutionPolicy</code> 对 <code>MachinePolicy</code> 与 <code>UserPolicy</code> 两个作用域无效，即使尝试更严格的策略也无法覆盖组策略；若组策略"打开脚本执行"已启用，用户偏好会被保存但<strong>不生效</strong>，PowerShell 会提示冲突。microsoft.com</p></blockquote><hr><h3 id=六策略的实施机制><a href=#%e5%85%ad%e7%ad%96%e7%95%a5%e7%9a%84%e5%ae%9e%e6%96%bd%e6%9c%ba%e5%88%b6 class=header-anchor></a>六、策略的实施机制</h3><h4 id=1-zoneidentifier--如何识别网络下载的脚本><a href=#1-zoneidentifier--%e5%a6%82%e4%bd%95%e8%af%86%e5%88%ab%e7%bd%91%e7%bb%9c%e4%b8%8b%e8%bd%bd%e7%9a%84%e8%84%9a%e6%9c%ac class=header-anchor></a>1. Zone.Identifier —— 如何识别“网络下载”的脚本</h4><p>Windows 通过 NTFS 备用数据流（ADS）记录文件来源：</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-powershell data-lang=powershell><span class=line><span class=cl><span class=c># 查看文件的 Zone 标记</span>
+</span></span><span class=line><span class=cl><span class=nb>Get-Content</span> <span class=p>.\</span><span class=n>script</span><span class=p>.</span><span class=py>ps1</span> <span class=n>-Stream</span> <span class=n>Zone</span><span class=p>.</span><span class=py>Identifier</span>
+</span></span><span class=line><span class=cl><span class=c># 输出包含 ZoneId=3 表示来自 Internet</span>
+</span></span><span class=line><span class=cl><span class=c># 移除网络标记（使脚本变为&#34;本地&#34;脚本）</span>
+</span></span><span class=line><span class=cl><span class=nb>Unblock-File</span> <span class=p>.\</span><span class=n>script</span><span class=p>.</span><span class=py>ps1</span>
+</span></span></code></pre></td></tr></table></div></div><h4 id=2-数字签名验证remotesigned--allsigned-下><a href=#2-%e6%95%b0%e5%ad%97%e7%ad%be%e5%90%8d%e9%aa%8c%e8%af%81remotesigned--allsigned-%e4%b8%8b class=header-anchor></a>2. 数字签名验证（RemoteSigned / AllSigned 下）</h4><ul><li>使用 Authenticode 签名，验证发布者证书链是否受信任</li><li>签名附加在脚本末尾的注释块中</li><li>签名相关命令：</li></ul><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-powershell data-lang=powershell><span class=line><span class=cl><span class=nb>Get-AuthenticodeSignature</span> <span class=p>.\</span><span class=n>script</span><span class=p>.</span><span class=py>ps1</span>     <span class=c># 查看签名状态</span>
+</span></span><span class=line><span class=cl><span class=nb>Set-AuthenticodeSignature</span> <span class=p>...</span>              <span class=c># 为脚本签名</span>
+</span></span><span class=line><span class=cl><span class=nb>Get-ChildItem</span> <span class=n>cert</span><span class=err>:</span><span class=p>\</span><span class=n>CurrentUser</span><span class=p>\</span><span class=n>My</span>         <span class=c># 查看证书</span>
+</span></span></code></pre></td></tr></table></div></div><hr><h4 id=七企业环境组策略管理><a href=#%e4%b8%83%e4%bc%81%e4%b8%9a%e7%8e%af%e5%a2%83%e7%bb%84%e7%ad%96%e7%95%a5%e7%ae%a1%e7%90%86 class=header-anchor></a>七、企业环境：组策略管理</h4><p>企业 IT 管理员可通过组策略<strong>强制</strong>执行策略（对应 <code>MachinePolicy</code> / <code>UserPolicy</code> 作用域）：
+<strong>配置路径：</strong></p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-fallback data-lang=fallback><span class=line><span class=cl>计算机配置/用户配置
+</span></span><span class=line><span class=cl>  └─ 管理模板
+</span></span><span class=line><span class=cl>      └─ Windows 组件
+</span></span><span class=line><span class=cl>          └─ Windows PowerShell
+</span></span><span class=line><span class=cl>              └─ 打开脚本执行
+</span></span></code></pre></td></tr></table></div></div><ul><li>设置为“允许仅签名脚本” → <code>AllSigned</code></li><li>设置为“允许本地脚本和远程签名脚本” → <code>RemoteSigned</code></li><li>组策略生效后，普通用户运行 <code>Set-ExecutionPolicy</code> 会被拒绝</li></ul><hr><h4 id=八绕过执行策略的常见方式了解其局限性><a href=#%e5%85%ab%e7%bb%95%e8%bf%87%e6%89%a7%e8%a1%8c%e7%ad%96%e7%95%a5%e7%9a%84%e5%b8%b8%e8%a7%81%e6%96%b9%e5%bc%8f%e4%ba%86%e8%a7%a3%e5%85%b6%e5%b1%80%e9%99%90%e6%80%a7 class=header-anchor></a>八、绕过执行策略的常见方式（了解其局限性）</h4><div class=table-wrapper><table><thead><tr><th>方式</th><th>示例</th></tr></thead><tbody><tr><td>命令行参数</td><td><code>powershell -ExecutionPolicy Bypass -File s.ps1</code></td></tr><tr><td>会话级覆盖</td><td><code>Set-ExecutionPolicy Bypass -Scope Process</code></td></tr><tr><td>复制内容执行</td><td><code>Get-Content s.ps1 | Invoke-Expression</code> 或复制粘贴到控制台</td></tr><tr><td>Unblock-File</td><td>移除网络标记，伪装成本地脚本</td></tr><tr><td>Copy-Item 到本地</td><td>部分场景下文件复制后 Zone 标记丢失</td></tr></tbody></table></div><blockquote><p>🔴 <strong>结论</strong>：执行策略只能防君子不防小人。真正的安全防护需要结合 <strong>AppLocker / WDAC 应用白名单</strong>、防病毒软件、代码完整性策略等。</p></blockquote><hr><h3 id=九常见错误与排查><a href=#%e4%b9%9d%e5%b8%b8%e8%a7%81%e9%94%99%e8%af%af%e4%b8%8e%e6%8e%92%e6%9f%a5 class=header-anchor></a>九、常见错误与排查</h3><h4 id=错误-1禁止运行脚本><a href=#%e9%94%99%e8%af%af-1%e7%a6%81%e6%ad%a2%e8%bf%90%e8%a1%8c%e8%84%9a%e6%9c%ac class=header-anchor></a>错误 1：禁止运行脚本</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-fallback data-lang=fallback><span class=line><span class=cl>+ CategoryInfo : SecurityError
+</span></span><span class=line><span class=cl>无法加载文件 C:\xxx\script.ps1，因为在此系统上禁止运行脚本。
+</span></span></code></pre></td></tr></table></div></div><p><strong>原因</strong>：策略为 <code>Restricted</code>
+<strong>解决</strong>：<code>Set-ExecutionPolicy RemoteSigned -Scope CurrentUser</code></p><h4 id=错误-2未对脚本进行数字签名><a href=#%e9%94%99%e8%af%af-2%e6%9c%aa%e5%af%b9%e8%84%9a%e6%9c%ac%e8%bf%9b%e8%a1%8c%e6%95%b0%e5%ad%97%e7%ad%be%e5%90%8d class=header-anchor></a>错误 2：未对脚本进行数字签名</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-fallback data-lang=fallback><span class=line><span class=cl>未对文件 xxx.ps1 进行数字签名。无法在当前系统上运行该脚本。
+</span></span></code></pre></td></tr></table></div></div><p><strong>原因</strong>：策略为 <code>AllSigned</code> 但脚本无签名，或脚本来自网络
+<strong>解决</strong>：改用 <code>RemoteSigned</code>，或 <code>Unblock-File</code>，或为脚本签名</p><h4 id=错误-3拒绝访问><a href=#%e9%94%99%e8%af%af-3%e6%8b%92%e7%bb%9d%e8%ae%bf%e9%97%ae class=header-anchor></a>错误 3：拒绝访问</h4><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-fallback data-lang=fallback><span class=line><span class=cl>Set-ExecutionPolicy : 拒绝访问注册表项...
+</span></span></code></pre></td></tr></table></div></div><p><strong>原因</strong>：向 <code>LocalMachine</code> 写入但无管理员权限
+<strong>解决</strong>：以管理员运行，或改用 <code>-Scope CurrentUser</code></p><h4 id=错误-4被组策略覆盖><a href=#%e9%94%99%e8%af%af-4%e8%a2%ab%e7%bb%84%e7%ad%96%e7%95%a5%e8%a6%86%e7%9b%96 class=header-anchor></a>错误 4：被组策略覆盖</h4><p>设置了策略但 <code>Get-ExecutionPolicy -List</code> 显示 <code>MachinePolicy</code>/<code>UserPolicy</code> 有值且覆盖了你的设置</p><p><strong>解决</strong>：联系企业 IT 管理员</p><h3 id=十最佳实践总结><a href=#%e5%8d%81%e6%9c%80%e4%bd%b3%e5%ae%9e%e8%b7%b5%e6%80%bb%e7%bb%93 class=header-anchor></a>十、最佳实践总结</h3><div class=table-wrapper><table><thead><tr><th>场景</th><th>推荐配置</th></tr></thead><tbody><tr><td>👤 个人开发机</td><td><code>RemoteSigned -Scope CurrentUser</code></td></tr><tr><td>🖥️ 一次性运行脚本</td><td><code>powershell -ExecutionPolicy Bypass -File xxx.ps1</code></td></tr><tr><td>🏢 企业工作站</td><td>由组策略统一设置 <code>RemoteSigned</code> 或 <code>AllSigned</code></td></tr><tr><td>⚙️ CI/CD 自动化</td><td>进程级 <code>Bypass</code>（<code>-Scope Process</code> 或命令行参数）</td></tr><tr><td>🔒 高安全环境</td><td><code>AllSigned</code> + 组策略锁定</td></tr></tbody></table></div><p><strong>核心原则：</strong></p><ol><li>✅ 优先使用 <code>RemoteSigned</code>（官方推荐的平衡点）</li><li>✅ 优先使用 <code>CurrentUser</code> 作用域（无需管理员、影响面小）</li><li>⚠️ 避免 <code>Unrestricted</code> / <code>Bypass</code> 作为持久全局策略</li><li>⚠️ 运行来源不明的脚本前，先阅读源码</li><li>🔒 不要将执行策略视为安全防线，它只是防误操作的护栏</li></ol></section><footer class="article-meta article-footer"><section class=article-tags><a href=/redeem/tags/windows/>Windows</a>
+<a href=/redeem/tags/powershell/>PowerShell</a>
+<a href=/redeem/tags/cmd/>CMD</a>
+<a href=/redeem/tags/%E7%B3%BB%E7%BB%9F%E4%BC%98%E5%8C%96/>系统优化</a></section><section class="article-copyright inline-meta"><svg class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="12" cy="12" r="9"/><path d="M14.5 9a3.5 4 0 100 6"/></svg>
+<span>采用 CC BY-NC-SA 4.0 许可协议</span></section><section class="article-lastmod inline-meta"><svg class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+<span>最后更新于 2026-12-15 23:51:28 +08:00</span></section></footer></article><aside><h2 class=section-title>相关文章</h2><div class=subsection-list><div class=article-list--tile><article class="has-fallback-cover cover-ops"><a href=/redeem/p/homelab-ops/><div class="article-image article-cover-fallback" aria-hidden=true><span class=article-cover-icon><svg class="icon icon-tabler icon-tabler-server" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></svg>
+</span><span class=article-cover-monogram>伪</span></div><div class=article-details><h2 class=article-title>伪运维</h2></div></a></article><article class="has-fallback-cover cover-ops"><a href=/redeem/p/linux/><div class="article-image article-cover-fallback" aria-hidden=true><span class=article-cover-icon><svg class="icon icon-tabler icon-tabler-server" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></svg>
+</span><span class=article-cover-monogram>L</span></div><div class=article-details><h2 class=article-title>Linux</h2></div></a></article><article class="has-fallback-cover cover-tools"><a href=/redeem/p/cmd-basics/><div class="article-image article-cover-fallback" aria-hidden=true><span class=article-cover-icon><svg class="icon icon-tabler icon-tabler-adjustments" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2"/></svg>
+</span><span class=article-cover-monogram>C</span></div><div class=article-details><h2 class=article-title>CMD 基础命令</h2></div></a></article></div></div></aside><script src=//cdn.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.all.min.js></script><div id=tcomment></div><style>.twikoo{background-color:var(--card-background);border-radius:var(--card-border-radius);box-shadow:var(--shadow-l1);padding:var(--card-padding)}:root[data-scheme=dark]{--twikoo-body-text-color-main:rgba(255,255,255,0.9);--twikoo-body-text-color:rgba(255,255,255,0.7)}.twikoo .el-input-group__prepend,.twikoo .tk-action-icon,.twikoo .tk-submit-action-icon,.twikoo .tk-time,.twikoo .tk-comments-no,.twikoo .tk-comments-count{color:var(--twikoo-body-text-color)}.twikoo .el-input__inner,.twikoo .el-textarea__inner,.twikoo .tk-preview-container,.twikoo .tk-content,.twikoo .tk-nick,.twikoo .tk-send,.twikoo .tk-comments-no,.twikoo .el-input__count,.twikoo .tk-submit-action-icon{color:var(--twikoo-body-text-color-main)!important}.twikoo .el-button{color:var(--twikoo-body-text-color)!important}.twikoo .el-input__count{color:var(--twikoo-body-text-color)!important}.OwO .OwO-body{background-color:var(--body-background)!important;color:var(--body-text-color)!important}</style><script>twikoo.init({envId:"https://wc-redeem-twikoo.netlify.app",el:"#tcomment",lang:"zh-cn"})</script><footer class=site-footer><section class=copyright>&copy;
+2025 -
+2026 WindoveC</section><section class=powerby>悲观者永远正确，乐观者永远前行<br>使用 <a href=https://gohugo.io/ target=_blank rel=noopener>Hugo</a> 构建<br>主题 <b><a href=https://github.com/CaiJimmy/hugo-theme-stack target=_blank rel=noopener data-version=4.0.4>Stack</a></b> 由 <a href=https://jimmycai.com target=_blank rel=noopener>Jimmy</a> 设计</section></footer><script type=module>
+    import gallery from '\/redeem\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script></main></div><script type=text/javascript src=/redeem/ts/redeem-main.173b42a2c08535257909e86e57073638e5b055ef792775a276ce17bc311a924b.js defer></script><script type=text/javascript src=/redeem/ts/custom.9a6fa39ca5f28684ef4ae183914af8e4ccc103990e85997fb0327e46578c4f3a.js defer></script></body></html>
